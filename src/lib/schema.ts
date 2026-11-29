@@ -44,5 +44,6 @@ export const agentSchema = {
     "https://msgulfcoast.searchonlinelistings.ca/",
     "https://connectgroupreal.com/",
     "https://zenlist.com/rob.recio.lhgvnygx",
+    "https://www.google.com/maps/place/Rob+Recio/data=!4m2!3m1!1s0x0:0x9c04a02923574e96",
   ],
 };
