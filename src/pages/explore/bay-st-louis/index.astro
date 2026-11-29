@@ -30,8 +30,8 @@ const guides = [
 ---
 
 <SiteLayout
-  title="Bay St. Louis, MS — Visitor Guide | Rob Recio"
-  description="A Coast writer&rsquo;s visitor guide to Bay St. Louis, Mississippi — where to eat, what to do, how to get around, and where to explore the artsy, walkable Old Town beach town. By Rob Recio."
+  title="Bay St. Louis, MS Visitor Guide: Eat, Do & Explore | Rob Recio"
+  description="A Coast writer’s visitor guide to Bay St. Louis, Mississippi — where to eat, what to do, how to get around, and where to explore the artsy, walkable Old Town beach town. By Rob Recio."
   robots="index, follow"
 >
 
@@ -39,8 +39,8 @@ const guides = [
 
     <header class="guide-hero">
       <p class="eyebrow"><a href="/explore" class="crumb">Explore the Coast</a> · Hancock County</p>
-      <h1>Bay St. Louis, <em>the visitor&rsquo;s guide.</em></h1>
-      <p class="lede">Bay St. Louis is the artsy end of the Mississippi Coast — a walkable Old Town of galleries, antique shops, and live oaks, with a beach a block away and the bay on the doorstep. Locals just call it "the Bay." It keeps landing on national lists — USA TODAY ranked it the #2 Best Coastal Small Town, and Budget Travel called it one of America&rsquo;s coolest small towns — and once you spend a Saturday here, you get why. I cover this whole Coast, and the Bay is the far west end of it from home in Ocean Springs. Here&rsquo;s how I&rsquo;d spend your time.</p>
+      <h1>Bay St. Louis, <em>the visitor’s guide.</em></h1>
+      <p class="lede">Bay St. Louis is the artsy end of the Mississippi Coast — a walkable Old Town of galleries, antique shops, and live oaks, with a beach a block away and the bay on the doorstep. Locals just call it "the Bay." It keeps landing on national lists — USA TODAY readers ranked it the #2 Best Coastal Small Town in 2022, and Budget Travel called it one of America’s coolest small towns — and once you spend a Saturday here, you get why. I cover this whole Coast, and the Bay is the far west end of it from home in Ocean Springs. Here’s how I’d spend your time.</p>
     </header>
 
     <section class="guide-section">
@@ -49,7 +49,7 @@ const guides = [
         {guides.map(g => (
           <a href={`/explore/bay-st-louis/${g.slug}`} class="guide-card">
             <span class="guide-tag">{g.tag}</span>
-            <h3>{g.name} <span class="arrow">&rarr;</span></h3>
+            <h3>{g.name} <span class="arrow">→</span></h3>
             <p>{g.blurb}</p>
           </a>
         ))}
@@ -58,13 +58,13 @@ const guides = [
 
     <section class="guide-section">
       <h2>The 30-second version</h2>
-      <p>Come for a long weekend, base yourself in or near Old Town, and you can walk to most of what makes the Bay worth the trip — the shops on Main and Second, the beach on Beach Boulevard, and a row of restaurants in between. Time it for the <strong>second Saturday</strong> of the month if you can: that&rsquo;s the Art Walk, when Old Town fills up with live music and open galleries, and the action really picks up between 4 and 7 pm. Eat seafood at least once. Walk out onto the bridge toward Pass Christian for the public art and the view. If you&rsquo;ve got more time, Buccaneer State Park is a few minutes west in Waveland.</p>
-      <p class="callout"><strong>House rule:</strong> everything below is a place I&rsquo;d actually send a friend. Hours and menus change — call ahead for anything time-sensitive, especially the seasonal events and the spots with limited days.</p>
+      <p>Come for a long weekend, base yourself in or near Old Town, and you can walk to most of what makes the Bay worth the trip — the shops on Main and Second, the beach on Beach Boulevard, and a row of restaurants in between. Time it for the <strong>second Saturday</strong> of the month if you can: that’s the Art Walk, when Old Town fills up with live music and open galleries, and the action really picks up between 4 and 7 pm. Eat seafood at least once. Walk out onto the bridge toward Pass Christian for the public art and the view. If you’ve got more time, Buccaneer State Park is a few minutes west in Waveland.</p>
+      <p class="callout"><strong>House rule:</strong> everything below is a place I’d actually send a friend. Hours and menus change — call ahead for anything time-sensitive, especially the seasonal events and the spots with limited days.</p>
     </section>
 
     <section class="cta-block">
       <h2>Want the rest of the Coast?</h2>
-      <p>I cover all three counties — Jackson, Harrison, Hancock — in <strong>The Seawall</strong>, my twice-weekly newsletter on Coast events, music, food, and openings. More town guides going up here as I write them.</p>
+      <p>I cover all three counties — Jackson, Harrison, Hancock — in <a href="https://theseawallms.com" target="_blank" rel="noopener"><strong>The Seawall</strong></a>, my twice-weekly newsletter on Coast events, music, food, and openings. More town guides going up here as I write them.</p>
       <div class="cta-buttons">
         <a href="/explore" class="btn btn-primary">All Coast guides</a>
         <a href="mailto:rob@robrecio.com" class="btn btn-ghost">Ask Rob</a>

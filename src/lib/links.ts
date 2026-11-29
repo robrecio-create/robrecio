@@ -7,3 +7,9 @@ export const SEARCH_URL =
   "https://msgulfcoast.searchonlinelistings.ca/?utm_source=robrecio.com&utm_medium=referral";
 export const VALUE_URL =
   "https://msgulfcoast.searchonlinelistings.ca/evaluation?utm_source=robrecio.com&utm_medium=referral";
+
+// Brokerage contact shown with every ad (MREC Rule 3.3: firm name + firm phone).
+// Number is the Real Broker Mississippi principal broker's line; confirm with the broker.
+export const BROKER_NAME = "Real Broker, LLC";
+export const BROKER_PHONE_LABEL = "(601) 270-9606";
+export const BROKER_PHONE_HREF = "tel:+16012709606";

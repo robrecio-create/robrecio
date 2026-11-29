@@ -25,8 +25,8 @@ const categories = [
 ---
 
 <SiteLayout
-  title="Explore the Mississippi Gulf Coast — Local Visitor Guides | Rob Recio"
-  description="Honest, local visitor guides to the Mississippi Gulf Coast — where to eat, what to do, how to get around, and where to explore. Written by Rob Recio, who lives here."
+  title="Explore the Mississippi Gulf Coast: Local Guides | Rob Recio"
+  description="Local visitor guides to the Mississippi Gulf Coast: where to eat, what to do and where to explore in Ocean Springs, Biloxi, Gulfport and more."
   robots="index, follow"
 >
 
@@ -40,7 +40,7 @@ const categories = [
 
     <section class="guide-section">
       <h2>Pick a town</h2>
-      <p class="section-sub">Each town has four guides: Food &amp; Dining, Activities, a Town Guide, and Exploration. More towns going up as I write them.</p>
+      <p class="section-sub">Each town has four guides: Food & Dining, Activities, a Town Guide, and Exploration. More towns going up as I write them.</p>
 
       <div class="city-grid">
         {cities.map(c => (
@@ -48,7 +48,7 @@ const categories = [
             <a href={`/explore/${c.slug}`} class="city-card city-card-ready">
               <div class="city-card-body">
                 <div class="city-county">{c.county}</div>
-                <h3>{c.name} <span class="arrow">&rarr;</span></h3>
+                <h3>{c.name} <span class="arrow">→</span></h3>
                 <p>{c.blurb}</p>
               </div>
             </a>
@@ -67,7 +67,7 @@ const categories = [
     </section>
 
     <section class="guide-section">
-      <h2>What you&rsquo;ll find in every town guide</h2>
+      <h2>What you’ll find in every town guide</h2>
       <div class="cat-row">
         {categories.map(cat => (
           <div class="cat-chip">
@@ -80,7 +80,7 @@ const categories = [
 
     <section class="cta-block">
       <h2>Coming to the Coast?</h2>
-      <p>I write about the Mississippi Gulf Coast in <strong>The Seawall</strong>, my twice-a-week newsletter on what&rsquo;s happening across Jackson, Harrison, and Hancock counties — events, music, openings, and the local stuff worth knowing. If you&rsquo;re visiting or thinking about moving here, it&rsquo;s the easiest way to get the lay of the land.</p>
+      <p>I write about the Mississippi Gulf Coast in <a href="https://theseawallms.com" target="_blank" rel="noopener"><strong>The Seawall</strong></a>, my twice-a-week newsletter on what’s happening across Jackson, Harrison, and Hancock counties — events, music, openings, and the local stuff worth knowing. If you’re visiting or thinking about moving here, it’s the easiest way to get the lay of the land.</p>
       <div class="cta-buttons">
         <a href="mailto:rob@robrecio.com" class="btn btn-primary">Ask Rob a Coast question</a>
         <a href="/" class="btn btn-ghost">More about Rob</a>

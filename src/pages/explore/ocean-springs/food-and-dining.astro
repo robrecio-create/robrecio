@@ -6,8 +6,8 @@ const groups = [
     heading: 'The classics',
     intro: 'The spots that have been here forever, for good reason.',
     places: [
-      { name: 'Phoenicia Gourmet', meta: 'Lebanese · Government St · cash only', note: 'Been downtown for decades and earns it. The hummus is the standard every other hummus is measured against; get the lamb kebabs if they have them. Cash only — hit an ATM first.' },
-      { name: 'Aunt Jenny’s Catfish', meta: 'Fried catfish · Highway 90', note: 'Exactly what it sounds like — fried catfish, hush puppies, slaw, plastic tables. Order at the counter and try not to overdo it. You will overdo it.' },
+      { name: 'Phoenicia Gourmet', meta: 'Lebanese · Bienville Blvd', note: 'After 29 years on Government Street, it moved to Bienville Boulevard in spring 2026. The hummus is the standard every other hummus is measured against; get the lamb kebabs if they have them.' },
+      { name: 'Aunt Jenny’s Catfish', meta: 'Fried catfish · Washington Ave', note: 'Exactly what it sounds like — fried catfish, hush puppies, slaw, plastic tables. Order at the counter and try not to overdo it. You will overdo it.' },
       { name: 'The Shed BBQ', meta: 'Barbecue · award-winning', note: 'Pulled pork, ribs, the whole deal. Award-winning and actually good — a rare combo. Beat the lunch rush or settle in for a wait.' },
     ],
   },
@@ -15,18 +15,17 @@ const groups = [
     heading: 'Downtown',
     intro: 'Walkable from Washington Avenue — date nights and easy lunches.',
     places: [
-      { name: 'Vestige', meta: 'Fine dining · seasonal', note: 'The nice dinner spot. Local ingredients, a menu that changes with the season, cocktails someone clearly thought about. Where locals take out-of-towners to show off.' },
+      { name: 'Vestige', meta: 'Fine dining · seasonal', note: 'The nice dinner spot. Local ingredients, a menu that changes with the season, cocktails someone clearly thought about. Where locals take out-of-towners to show off — and a 2026 MICHELIN Guide pick.' },
       { name: 'Mosaic', meta: 'Tapas · wine bar', note: 'Small plates and a real wine list. Good for a date or when nobody can agree on one cuisine. The outdoor seating on a nice evening is hard to beat.' },
-      { name: 'Government Street Grocery', meta: 'Deli · sandwiches', note: 'Deli-market hybrid with excellent sandwiches. Grab one and walk it down to the harbor — that’s a perfect Ocean Springs lunch.' },
+      { name: 'Government Street Grocery', meta: 'Bar · live music', note: 'Despite the name, it’s a downtown bar and live-music room, not a grocery. Check the calendar for who’s playing and make a night of it.' },
     ],
   },
   {
     heading: 'Seafood (obviously)',
     intro: 'You’re on the Gulf Coast. This part is mandatory.',
     places: [
-      { name: 'Pop’s Poboys', meta: 'Po-boys', note: 'The fried-shrimp po-boy that ruins other sandwiches for you. The bread matters and they get it right.' },
-      { name: 'Half Shell Oyster House', meta: 'Oysters · gumbo', note: 'Reliable oysters several ways — chargrilled if you want them hot, raw if you’re a purist — plus a solid gumbo.' },
-      { name: 'Bozo’s Seafood', meta: 'Seafood market + kitchen · since 1929', note: 'A seafood market that also feeds you, around since 1929. The fried platter is absurd in the best way.' },
+      { name: 'Half Shell Oyster House', meta: 'Oysters · gumbo · Biloxi', note: 'Not in Ocean Springs, but the closest one is just across the bridge in downtown Biloxi. Chargrilled oysters if you want them hot, raw if you’re a purist, plus a solid gumbo.' },
+      { name: 'Bozo’s Grocery', meta: 'Seafood market + kitchen · Pascagoula · since 1957', note: 'A short drive east in Pascagoula: an old-school seafood market with a lunch counter.' },
     ],
   },
   {
@@ -34,14 +33,13 @@ const groups = [
     intro: 'Start the morning right before the market or the beach.',
     places: [
       { name: 'Tatonut', meta: 'Donuts', note: 'Excellent donuts made with a potato-flour recipe. Get there early on weekends or the good ones are gone — the maple bacon is worth the trip.' },
-      { name: 'Five Oaks Market & Coffee', meta: 'Coffee · breakfast', note: 'Breakfast sandwiches, decent coffee, a nice patio, and good people-watching.' },
     ],
   },
 ];
 ---
 
 <SiteLayout
-  title="Best Restaurants in Ocean Springs, MS — Where Locals Eat | Rob Recio"
+  title="Where to Eat in Ocean Springs, MS: Local Picks | Rob Recio"
   description="A local’s guide to eating in Ocean Springs, Mississippi — Phoenicia, Vestige, the po-boy joints, Tatonut donuts, and the seafood worth the drive."
   robots="index, follow"
 >
@@ -49,9 +47,9 @@ const groups = [
   <main class="guide">
 
     <header class="guide-hero">
-      <p class="eyebrow"><a href="/explore" class="crumb">Explore</a> · <a href="/explore/ocean-springs" class="crumb">Ocean Springs</a> · Food &amp; Dining</p>
+      <p class="eyebrow"><a href="/explore" class="crumb">Explore</a> · <a href="/explore/ocean-springs" class="crumb">Ocean Springs</a> · Food & Dining</p>
       <h1>Where to eat in Ocean Springs, <em>according to someone who lives here.</em></h1>
-      <p class="lede">Ocean Springs punches way above its weight on food. For a town of 18,000, the dining would make cities five times the size jealous. Here&rsquo;s where the locals actually eat — no flip-flops judged, just show up hungry.</p>
+      <p class="lede">Ocean Springs punches way above its weight on food. For a town of 18,000, the dining would make cities five times the size jealous. Here’s where the locals actually eat — no flip-flops judged, just show up hungry.</p>
     </header>
 
     {groups.map(g => (
@@ -74,12 +72,12 @@ const groups = [
 
     <section class="guide-section">
       <h2>The deal</h2>
-      <p>Ocean Springs isn&rsquo;t trying to be New Orleans or Mobile. It&rsquo;s its own thing — a weird little art town on the water that happens to have great food. The vibe is casual everywhere; reservations only really matter at Vestige on a weekend. When you&rsquo;re done eating, the <a href="/explore/ocean-springs/activities">things-to-do guide</a> and the <a href="/explore/ocean-springs/exploration">outdoors guide</a> pick up from here.</p>
+      <p>Ocean Springs isn’t trying to be New Orleans or Mobile. It’s its own thing — a weird little art town on the water that happens to have great food. The vibe is casual everywhere; reservations only really matter at Vestige on a weekend. When you’re done eating, the <a href="/explore/ocean-springs/activities">things-to-do guide</a> and the <a href="/explore/ocean-springs/exploration">outdoors guide</a> pick up from here.</p>
     </section>
 
     <section class="cta-block">
       <h2>Eating your way down the Coast?</h2>
-      <p>I track new openings, pop-ups, and the spots worth the drive across all three counties in <strong>The Seawall</strong>, my twice-weekly Coast newsletter.</p>
+      <p>I track new openings, pop-ups, and the spots worth the drive across all three counties in <a href="https://theseawallms.com" target="_blank" rel="noopener"><strong>The Seawall</strong></a>, my twice-weekly Coast newsletter.</p>
       <div class="cta-buttons">
         <a href="/explore/ocean-springs" class="btn btn-primary">More Ocean Springs guides</a>
         <a href="mailto:rob@robrecio.com" class="btn btn-ghost">Ask Rob</a>
@@ -89,7 +87,7 @@ const groups = [
 
     <aside class="sources">
       <h3>Good to know</h3>
-      <p class="sources-note"><strong>Verified May 2026.</strong> Restaurants come and go and hours shift with the season — call ahead for anything time-sensitive (and bring cash for Phoenicia). Spotted a place that closed or one I&rsquo;m missing? <a href="mailto:rob@robrecio.com">Let me know</a> and I&rsquo;ll update it.</p>
+      <p class="sources-note"><strong>Updated November 2026.</strong> Restaurants come and go and hours shift with the season — call ahead for anything time-sensitive. Spotted a place that closed or one I’m missing? <a href="mailto:rob@robrecio.com">Let me know</a> and I’ll update it.</p>
     </aside>
 
   </main>

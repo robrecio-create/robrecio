@@ -9,5 +9,15 @@ export default defineConfig({
   // can run as a serverless function. Nothing else about the build changes.
   output: 'static',
   adapter: vercel(),
-  integrations: [sitemap()],
+  integrations: [
+    sitemap({
+      // Match the canonical tags (no trailing slash), so Google sees one URL per page.
+      serialize(item) {
+        const u = new URL(item.url);
+        if (u.pathname !== '/' && u.pathname.endsWith('/')) u.pathname = u.pathname.slice(0, -1);
+        item.url = u.href;
+        return item;
+      },
+    }),
+  ],
 });

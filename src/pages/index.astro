@@ -1,6 +1,8 @@
 ---
 import ContactForm from '../components/ContactForm.astro';
 import SiteNav from '../components/SiteNav.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { agentSchema } from '../lib/schema';
 import { PHONE_HREF, PHONE_LABEL, SEARCH_URL, VALUE_URL } from '../lib/links';
 
 const ventures = [
@@ -42,29 +44,7 @@ const areas = [
   { name: "Diamondhead", slug: "diamondhead", ready: true },
 ];
 
-const agentSchema = {
-  "@context": "https://schema.org",
-  "@type": "RealEstateAgent",
-  "@id": "https://www.robrecio.com/#agent",
-  name: "Rob Recio",
-  url: "https://www.robrecio.com",
-  image: "https://www.robrecio.com/rob-hero.jpg",
-  telephone: "+1-228-325-1502",
-  email: "rob@robrecio.com",
-  identifier: "Mississippi Real Estate Salesperson License #S-62221",
-  memberOf: { "@type": "Organization", name: "Real Broker, LLC" },
-  address: { "@type": "PostalAddress", addressLocality: "Ocean Springs", addressRegion: "MS", addressCountry: "US" },
-  areaServed: [
-    "Ocean Springs MS", "Biloxi MS", "Gulfport MS", "D'Iberville MS", "Gautier MS",
-    "Pascagoula MS", "Moss Point MS", "Long Beach MS", "Pass Christian MS",
-    "Bay St. Louis MS", "Waveland MS", "Diamondhead MS",
-  ],
-  knowsAbout: ["Mississippi Gulf Coast real estate", "relocation", "flood zones", "coastal insurance"],
-  sameAs: [
-    "https://connectgroupreal.com/",
-    "https://zenlist.com/rob.recio.lhgvnygx",
-  ],
-};
+
 ---
 
 <!DOCTYPE html>
@@ -72,14 +52,14 @@ const agentSchema = {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Rob Recio — Licensed Mississippi Gulf Coast real estate agent with Real Broker, LLC. Two decades on the Coast by choice, here to help families find home." />
+  <meta name="description" content="Rob Recio is an Ocean Springs, MS Realtor with Real Broker, LLC serving Biloxi, Gulfport and the Mississippi Gulf Coast. Search homes or get your home's value." />
   <meta name="robots" content="index, follow" />
-  <title>Rob Recio · Mississippi Gulf Coast Real Estate Agent</title>
+  <title>Rob Recio | Ocean Springs & Mississippi Gulf Coast Realtor</title>
   <link rel="canonical" href="https://www.robrecio.com/" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.robrecio.com/" />
-  <meta property="og:title" content="Rob Recio · Mississippi Gulf Coast Real Estate Agent" />
-  <meta property="og:description" content="Rob Recio — Licensed Mississippi Gulf Coast real estate agent with Real Broker, LLC. Two decades on the Coast by choice, here to help families find home." />
+  <meta property="og:title" content="Rob Recio | Ocean Springs & Mississippi Gulf Coast Realtor" />
+  <meta property="og:description" content="Rob Recio is an Ocean Springs, MS Realtor with Real Broker, LLC serving Biloxi, Gulfport and the Mississippi Gulf Coast. Search homes or get your home's value." />
   <meta property="og:image" content="https://www.robrecio.com/rob-og.jpg" />
   <meta property="og:site_name" content="Rob Recio · Mississippi Gulf Coast Real Estate" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -104,9 +84,7 @@ const agentSchema = {
       poster="/rob-hero.jpg"
       aria-hidden="true"
     >
-      <source src="/videos/hero/img-2761-1080p.webm" type="video/webm" media="(min-width: 768px)" />
       <source src="/videos/hero/img-2761-1080p.mp4" type="video/mp4" media="(min-width: 768px)" />
-      <source src="/videos/hero/img-2761-720p.webm" type="video/webm" />
       <source src="/videos/hero/img-2761-720p.mp4" type="video/mp4" />
     </video>
     <div class="hero-overlay" aria-hidden="true"></div>
@@ -133,7 +111,7 @@ const agentSchema = {
       </div>
       <div class="about-grid">
         <div class="about-portrait">
-          <img src="/rob-hero.jpg" alt="Rob Recio" width="800" height="900" loading="lazy" />
+          <img src="/rob-hero.jpg" alt="Rob Recio, Ocean Springs, Mississippi real estate agent" width="800" height="900" loading="lazy" />
         </div>
         <div class="about-body">
           <p>I'm Rob Recio. I moved to Ocean Springs from California in March 2005 — five months before Hurricane Katrina pretty much wiped our house off the map. We stayed. Twenty years later, the Coast is home, and Carla and I are raising Drake and Quinn here.</p>
@@ -156,7 +134,7 @@ const agentSchema = {
         {areas.map(a => (
           <li class={a.ready ? "area-ready" : "area-soon"}>
             {a.ready
-              ? <a href={`/areas/${a.slug}`}>{a.name} <span class="area-arrow" aria-hidden="true">&rarr;</span></a>
+              ? <a href={`/areas/${a.slug}`}>{a.name} <span class="area-arrow" aria-hidden="true">→</span></a>
               : <span>{a.name}</span>}
           </li>
         ))}
@@ -217,18 +195,7 @@ const agentSchema = {
     </ul>
   </section>
 
-  <!-- Footer / Disclosures -->
-  <footer>
-    <div class="footer-inner">
-      <p class="disclosure">
-        <strong>Robert Recio</strong> (Rob Recio) · <strong>Licensed Mississippi Real Estate Salesperson #S-62221</strong> · <strong>Real Broker, LLC</strong> · Equal Housing Opportunity.
-      </p>
-      <p class="legal-links">
-        <a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms of Service</a>
-      </p>
-      <p class="copy">© {new Date().getFullYear()} Robert Recio · Ocean Springs, MS</p>
-    </div>
-  </footer>
+  <SiteFooter />
 
 </body>
 </html>
@@ -632,39 +599,6 @@ const agentSchema = {
   }
 
   /* Footer */
-  footer {
-    padding: 2.5rem 1.5rem 3rem;
-  }
-  .footer-inner {
-    max-width: var(--max);
-    margin: 0 auto;
-  }
-  .disclosure {
-    font-size: 0.82rem;
-    color: var(--ink-soft);
-    background: var(--sand);
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 1.1rem 1.4rem;
-    line-height: 1.55;
-  }
-  .disclosure strong { color: var(--ink); }
-  .legal-links {
-    font-size: 0.8rem;
-    text-align: center;
-    margin-top: 1rem;
-  }
-  .legal-links a {
-    color: var(--ink-soft);
-    text-decoration: none;
-    border-bottom: 1px solid var(--line-strong);
-  }
-  .legal-links a:hover { color: var(--gulf); border-color: var(--gulf); }
-  .copy {
-    font-size: 0.78rem;
-    color: var(--ink-soft);
-    text-align: center;
-    margin-top: 1.5rem;
-  }
+
 </style>
 </html>

@@ -30,7 +30,7 @@ const guides = [
 ---
 
 <SiteLayout
-  title="D’Iberville, MS — Visitor Guide | Rob Recio"
+  title="D'Iberville, MS Visitor Guide: Eat, Do & Explore | Rob Recio"
   description="A straight-talking visitor guide to D’Iberville, Mississippi — where to eat, what to do, how to get around, and why it makes a great value base for the Gulf Coast. Written by Rob Recio, who covers this Coast."
   robots="index, follow"
 >
@@ -40,7 +40,7 @@ const guides = [
     <header class="guide-hero">
       <p class="eyebrow"><a href="/explore" class="crumb">Explore the Coast</a> · Harrison County</p>
       <h1>D’Iberville, <em>the visitor’s guide.</em></h1>
-      <p class="lede">D’Iberville sits on the north shore of the Back Bay of Biloxi — just across the bridge from the casinos and the beach, right where I-10 and I-110 meet. I&rsquo;ll be honest with you: it&rsquo;s not a postcard tourist town. It&rsquo;s a shopping-and-fishing hub with a casino, a giant open-air retail center, and a working Back Bay. What it is, is a smart, central, value base for the whole Coast. Here&rsquo;s how I&rsquo;d use it.</p>
+      <p class="lede">D’Iberville sits on the north shore of the Back Bay of Biloxi — just across the bridge from the casinos and the beach, right where I-10 and I-110 meet. I’ll be honest with you: it’s not a postcard tourist town. It’s a shopping-and-fishing hub with a casino, a giant open-air retail center, and a working Back Bay. What it is, is a smart, central, value base for the whole Coast. Here’s how I’d use it.</p>
     </header>
 
     <section class="guide-section">
@@ -49,7 +49,7 @@ const guides = [
         {guides.map(g => (
           <a href={`/explore/diberville/${g.slug}`} class="guide-card">
             <span class="guide-tag">{g.tag}</span>
-            <h3>{g.name} <span class="arrow">&rarr;</span></h3>
+            <h3>{g.name} <span class="arrow">→</span></h3>
             <p>{g.blurb}</p>
           </a>
         ))}
@@ -58,13 +58,13 @@ const guides = [
 
     <section class="guide-section">
       <h2>The 30-second version</h2>
-      <p>Come to D’Iberville for the practical stuff: it&rsquo;s where Coast locals do their real shopping (the Promenade), where a lot of the inshore fishing launches (the Back Bay), and where you can drop a value-priced night at a casino resort five minutes from everything. Base here and you&rsquo;re a short bridge from Biloxi&rsquo;s beach and casinos, fifteen minutes from Gulfport, and a quick hop east to Ocean Springs. Eat a po-boy at Quave Brothers, grab pho at Fresh Vietnamese Bistro, fish the Back Bay if that&rsquo;s your thing, and let the marquee attractions be the towns next door.</p>
-      <p class="callout"><strong>House rule:</strong> everything below is a place I&rsquo;d actually point someone to. Hours and menus change — call ahead for anything time-sensitive, and verify casino and charter details before you build a day around them.</p>
+      <p>Come to D’Iberville for the practical stuff: it’s where Coast locals do their real shopping (the Promenade), where a lot of the inshore fishing launches (the Back Bay), and where you can drop a value-priced night at a casino resort five minutes from everything. Base here and you’re a short bridge from Biloxi’s beach and casinos, fifteen minutes from Gulfport, and a quick hop east to Ocean Springs. Eat a po-boy at Quave Brothers, grab pho at Fresh Vietnamese Bistro, fish the Back Bay if that’s your thing, and let the marquee attractions be the towns next door.</p>
+      <p class="callout"><strong>House rule:</strong> everything below is a place I’d actually point someone to. Hours and menus change — call ahead for anything time-sensitive, and verify casino and charter details before you build a day around them.</p>
     </section>
 
     <section class="cta-block">
       <h2>Want the rest of the Coast?</h2>
-      <p>I cover all three counties — Harrison, Jackson, Hancock — in <strong>The Seawall</strong>, my twice-weekly newsletter on Coast events, music, food, and openings. More town guides going up here as I write them.</p>
+      <p>I cover all three counties — Harrison, Jackson, Hancock — in <a href="https://theseawallms.com" target="_blank" rel="noopener"><strong>The Seawall</strong></a>, my twice-weekly newsletter on Coast events, music, food, and openings. More town guides going up here as I write them.</p>
       <div class="cta-buttons">
         <a href="/explore" class="btn btn-primary">All Coast guides</a>
         <a href="mailto:rob@robrecio.com" class="btn btn-ghost">Ask Rob</a>

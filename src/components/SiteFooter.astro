@@ -1,0 +1,80 @@
+---
+// Site-wide footer. Keeps the 10DLC-reviewed disclosure (legal name, license,
+// brokerage, privacy/terms links) and adds the brokerage phone required by
+// MREC advertising rules, plus site-wide links for visitors and search engines.
+import { SEARCH_URL, VALUE_URL, BROKER_NAME, BROKER_PHONE_LABEL, BROKER_PHONE_HREF } from "../lib/links";
+---
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <nav class="footer-links" aria-label="Site links">
+      <a href="/buy">Buying a Home</a>
+      <a href="/sell">Selling a Home</a>
+      <a href="/relocation">Moving to the Coast</a>
+      <a href="/for-landlords">For Landlords</a>
+      <a href="/#areas">Areas I Serve</a>
+      <a href="/guides">Coast Guides</a>
+      <a href="/explore">Explore the Coast</a>
+      <a href={SEARCH_URL} target="_blank" rel="noopener">Search Homes</a>
+      <a href={VALUE_URL} target="_blank" rel="noopener">Home Value</a>
+    </nav>
+    <p class="disclosure">
+      <strong>Robert Recio</strong> (Rob Recio) · <strong>Licensed Mississippi Real Estate Salesperson #S-62221</strong> · <strong>{BROKER_NAME}</strong> · Brokerage phone <strong><a href={BROKER_PHONE_HREF}>{BROKER_PHONE_LABEL}</a></strong> · Equal Housing Opportunity.
+    </p>
+    <p class="legal-links">
+      <a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms of Service</a>
+    </p>
+    <p class="copy">© {new Date().getFullYear()} Robert Recio · Ocean Springs, MS</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    padding: 2.5rem 1.5rem 3rem;
+    border-top: 1px solid var(--line);
+    margin-top: 4rem;
+  }
+  .footer-inner { max-width: var(--max); margin: 0 auto; }
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+  .footer-links a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 500;
+  }
+  .footer-links a:hover { color: var(--gulf); }
+  .disclosure {
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+    background: var(--sand);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 1.1rem 1.4rem;
+    line-height: 1.55;
+  }
+  .disclosure strong { color: var(--ink); }
+  .disclosure a { color: inherit; text-decoration: none; }
+  .legal-links {
+    font-size: 0.8rem;
+    text-align: center;
+    margin-top: 1rem;
+  }
+  .legal-links a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    border-bottom: 1px solid var(--line-strong);
+  }
+  .legal-links a:hover { color: var(--gulf); border-color: var(--gulf); }
+  .copy {
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+    text-align: center;
+    margin-top: 1.5rem;
+  }
+</style>

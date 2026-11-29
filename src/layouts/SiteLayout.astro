@@ -1,5 +1,7 @@
 ---
 import SiteNav from "../components/SiteNav.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import { agentSchema } from "../lib/schema";
 
 interface Props {
   title: string;
@@ -54,6 +56,7 @@ const breadcrumbs = segments.length ? {
   <meta property="og:image" content={ogImage} />
   <meta property="og:site_name" content="Rob Recio · Mississippi Gulf Coast Real Estate" />
   <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json" set:html={JSON.stringify(agentSchema)} />
   {breadcrumbs && <script type="application/ld+json" set:html={JSON.stringify(breadcrumbs)} />}
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -65,18 +68,7 @@ const breadcrumbs = segments.length ? {
 
   <slot />
 
-  <!-- Footer / Disclosures -->
-  <footer>
-    <div class="footer-inner">
-      <p class="disclosure">
-        <strong>Robert Recio</strong> (Rob Recio) · <strong>Licensed Mississippi Real Estate Salesperson #S-62221</strong> · <strong>Real Broker, LLC</strong> · Equal Housing Opportunity.
-      </p>
-      <p class="legal-links">
-        <a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms of Service</a>
-      </p>
-      <p class="copy">© {new Date().getFullYear()} Robert Recio · Ocean Springs, MS</p>
-    </div>
-  </footer>
+  <SiteFooter />
 
 </body>
 </html>
@@ -145,41 +137,4 @@ const breadcrumbs = segments.length ? {
     border-color: var(--ink);
   }
 
-  /* Footer */
-  footer {
-    padding: 2.5rem 1.5rem 3rem;
-    border-top: 1px solid var(--line);
-    margin-top: 4rem;
-  }
-  .footer-inner {
-    max-width: var(--max);
-    margin: 0 auto;
-  }
-  .disclosure {
-    font-size: 0.82rem;
-    color: var(--ink-soft);
-    background: var(--sand);
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 1.1rem 1.4rem;
-    line-height: 1.55;
-  }
-  .disclosure strong { color: var(--ink); }
-  .legal-links {
-    font-size: 0.8rem;
-    text-align: center;
-    margin-top: 1rem;
-  }
-  .legal-links a {
-    color: var(--ink-soft);
-    text-decoration: none;
-    border-bottom: 1px solid var(--line-strong);
-  }
-  .legal-links a:hover { color: var(--gulf); border-color: var(--gulf); }
-  .copy {
-    font-size: 0.78rem;
-    color: var(--ink-soft);
-    text-align: center;
-    margin-top: 1.5rem;
-  }
 </style>
