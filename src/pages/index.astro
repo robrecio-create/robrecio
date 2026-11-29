@@ -1,5 +1,7 @@
 ---
 import ContactForm from '../components/ContactForm.astro';
+import SiteNav from '../components/SiteNav.astro';
+import { PHONE_HREF, PHONE_LABEL, SEARCH_URL, VALUE_URL } from '../lib/links';
 
 const ventures = [
   {
@@ -88,17 +90,7 @@ const agentSchema = {
 </head>
 <body>
 
-  <nav class="topnav">
-    <a href="#top" class="brand">Rob Recio</a>
-    <div class="navlinks">
-      <a href="#about">About</a>
-      <a href="#areas">Areas</a>
-      <a href="/explore">Explore</a>
-      <a href="/guides">Guides</a>
-      <a href="#help">How I Help</a>
-      <a href="#contact" class="cta-link">Contact</a>
-    </div>
-  </nav>
+  <SiteNav />
 
   <!-- Hero (full-bleed) -->
   <section id="top" class="hero">
@@ -124,8 +116,9 @@ const agentSchema = {
       <h1>Your Mississippi Gulf Coast real estate agent —<br/><em>local, honest, ready when you are.</em></h1>
       <p class="lede">Two decades on the Coast by choice. Builder, business owner, neighbor — and your real estate agent for the next move.</p>
       <div class="hero-cta">
-        <a href="#contact" class="btn btn-primary">Talk to Rob</a>
-        <a href="#areas" class="btn btn-ghost-light">See the areas I serve</a>
+        <a href={PHONE_HREF} class="btn btn-primary">Call or text Rob · {PHONE_LABEL}</a>
+        <a href={SEARCH_URL} target="_blank" rel="noopener" class="btn btn-ghost-light">Search homes</a>
+        <a href={VALUE_URL} target="_blank" rel="noopener" class="btn btn-ghost-light">What's my home worth?</a>
       </div>
     </div>
   </section>
@@ -180,12 +173,12 @@ const agentSchema = {
         <div class="help-card">
           <h3>If you're buying</h3>
           <p>First home, investment, or relocating to be near family — I'll walk you through neighborhoods, schools, flood zones, and the deals that don't make it to Zillow. Let's talk.</p>
-          <a href="#contact" class="card-link">Start a conversation →</a>
+          <p class="card-links"><a href={SEARCH_URL} target="_blank" rel="noopener" class="card-link">Search homes →</a> <a href="#contact" class="card-link">Start a conversation →</a></p>
         </div>
         <div class="help-card">
           <h3>If you're selling</h3>
           <p>I'll help you price it right, get it ready, and reach the right buyers. The Coast is a specific market — generic strategies underperform here. Ask me anything.</p>
-          <a href="#contact" class="card-link">Start a conversation →</a>
+          <p class="card-links"><a href={VALUE_URL} target="_blank" rel="noopener" class="card-link">What's my home worth? →</a> <a href="#contact" class="card-link">Start a conversation →</a></p>
         </div>
       </div>
     </section>
@@ -266,53 +259,6 @@ const agentSchema = {
     color: var(--ink);
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
-  }
-
-  /* Top nav (translucent over hero, solid after scroll) */
-  .topnav {
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0.9rem 1.5rem;
-    background: rgba(253, 252, 249, 0.92);
-    backdrop-filter: saturate(180%) blur(8px);
-    border-bottom: 1px solid var(--line);
-  }
-  .brand {
-    font-family: var(--serif);
-    font-weight: 600;
-    font-size: 1.15rem;
-    color: var(--ink);
-    text-decoration: none;
-    letter-spacing: -0.01em;
-  }
-  .navlinks {
-    display: flex;
-    gap: 1.5rem;
-    align-items: center;
-  }
-  .navlinks a {
-    color: var(--ink-soft);
-    text-decoration: none;
-    font-size: 0.92rem;
-    font-weight: 500;
-    transition: color 0.15s;
-  }
-  .navlinks a:hover { color: var(--gulf); }
-  .navlinks a.cta-link {
-    background: var(--gulf);
-    color: var(--paper);
-    padding: 0.45rem 0.95rem;
-    border-radius: 999px;
-    font-weight: 600;
-  }
-  .navlinks a.cta-link:hover { background: var(--gulf-deep); color: var(--paper); }
-
-  @media (max-width: 640px) {
-    .navlinks a:not(.cta-link) { display: none; }
   }
 
   main {
@@ -597,6 +543,7 @@ const agentSchema = {
     transition: color 0.15s;
   }
   .card-link:hover { color: var(--gulf-deep); }
+  .card-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
   @media (max-width: 700px) {
     .help-grid { grid-template-columns: 1fr; }
   }

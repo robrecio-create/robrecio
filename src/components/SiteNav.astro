@@ -1,0 +1,191 @@
+---
+// Site-wide navigation: desktop links, a phone menu, and a sticky
+// call / search / home-value bar on phones and small tablets.
+import { PHONE_HREF, PHONE_LABEL, SEARCH_URL, VALUE_URL } from "../lib/links";
+---
+
+<nav class="topnav">
+  <a href="/" class="brand">Rob Recio</a>
+
+  <div class="navlinks">
+    <a href="/#about">About</a>
+    <a href="/#areas">Areas</a>
+    <a href="/explore">Explore</a>
+    <a href="/guides">Guides</a>
+    <a href={SEARCH_URL} target="_blank" rel="noopener">Search Homes</a>
+    <a href={VALUE_URL} target="_blank" rel="noopener">Home Value</a>
+    <a href={PHONE_HREF} class="cta-link">Call or text {PHONE_LABEL}</a>
+  </div>
+
+  <details class="mobile-menu">
+    <summary aria-label="Open menu">
+      <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+      Menu
+    </summary>
+    <div class="mobile-panel">
+      <a href={PHONE_HREF} class="panel-cta">Call or text {PHONE_LABEL}</a>
+      <a href={SEARCH_URL} target="_blank" rel="noopener">Search Homes</a>
+      <a href={VALUE_URL} target="_blank" rel="noopener">What's My Home Worth?</a>
+      <a href="/#about">About Rob</a>
+      <a href="/#areas">Areas I Serve</a>
+      <a href="/explore">Explore the Coast</a>
+      <a href="/guides">Coast Guides</a>
+      <a href="/#help">How I Help</a>
+      <a href="/#contact">Send Me a Note</a>
+    </div>
+  </details>
+</nav>
+
+<div class="mobile-actions" role="navigation" aria-label="Quick actions">
+  <a href={PHONE_HREF} class="ma-primary">Call or text</a>
+  <a href={SEARCH_URL} target="_blank" rel="noopener">Search homes</a>
+  <a href={VALUE_URL} target="_blank" rel="noopener">Home value</a>
+</div>
+
+<script>
+  // Close the phone menu after a link is tapped (same-page anchors don't reload).
+  document.querySelectorAll<HTMLDetailsElement>(".mobile-menu").forEach((menu) => {
+    menu.querySelectorAll("a").forEach((a) =>
+      a.addEventListener("click", () => menu.removeAttribute("open"))
+    );
+  });
+</script>
+
+<style>
+  .topnav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.9rem 1.5rem;
+    background: rgba(253, 252, 249, 0.92);
+    backdrop-filter: saturate(180%) blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .brand {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 1.15rem;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .navlinks {
+    display: flex;
+    gap: 1.25rem;
+    align-items: center;
+  }
+  .navlinks a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: color 0.15s;
+  }
+  .navlinks a:hover { color: var(--gulf); }
+  .navlinks a.cta-link {
+    background: var(--gulf);
+    color: var(--paper);
+    padding: 0.45rem 0.95rem;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+  .navlinks a.cta-link:hover { background: var(--gulf-deep); color: var(--paper); }
+
+  /* Phone menu (hidden on desktop) */
+  .mobile-menu { display: none; position: relative; }
+  .mobile-menu summary {
+    list-style: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 0.9rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--ink);
+    background: var(--paper);
+  }
+  .mobile-menu summary::-webkit-details-marker { display: none; }
+  .burger { display: inline-flex; flex-direction: column; gap: 3px; }
+  .burger span { display: block; width: 14px; height: 2px; background: var(--ink); border-radius: 2px; }
+  .mobile-panel {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.6rem);
+    width: min(84vw, 300px);
+    display: flex;
+    flex-direction: column;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: 0 12px 32px rgba(14, 28, 43, 0.16);
+    padding: 0.5rem;
+  }
+  .mobile-panel a {
+    padding: 0.75rem 0.9rem;
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 500;
+    border-radius: 10px;
+  }
+  .mobile-panel a:hover { background: var(--sand); }
+  .mobile-panel a.panel-cta {
+    background: var(--gulf);
+    color: var(--paper);
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 0.35rem;
+  }
+
+  /* Sticky quick-action bar (phones and small tablets) */
+  .mobile-actions { display: none; }
+
+  @media (max-width: 960px) {
+    .navlinks { display: none; }
+    .mobile-menu { display: block; }
+    .mobile-actions {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 60;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: 0.5rem;
+      padding: 0.6rem 0.75rem calc(0.6rem + env(safe-area-inset-bottom));
+      background: rgba(253, 252, 249, 0.96);
+      backdrop-filter: saturate(180%) blur(8px);
+      border-top: 1px solid var(--line);
+    }
+    .mobile-actions a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0.5rem;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      background: var(--paper);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-align: center;
+      line-height: 1.2;
+    }
+    .mobile-actions a.ma-primary {
+      background: var(--gulf);
+      border-color: var(--gulf);
+      color: var(--paper);
+    }
+    :global(body) { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+  }
+</style>

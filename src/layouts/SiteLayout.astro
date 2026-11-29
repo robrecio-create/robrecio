@@ -1,4 +1,6 @@
 ---
+import SiteNav from "../components/SiteNav.astro";
+
 interface Props {
   title: string;
   description: string;
@@ -59,17 +61,7 @@ const breadcrumbs = segments.length ? {
 </head>
 <body>
 
-  <nav class="topnav">
-    <a href="/" class="brand">Rob Recio</a>
-    <div class="navlinks">
-      <a href="/#about">About</a>
-      <a href="/#areas">Areas</a>
-      <a href="/explore">Explore</a>
-      <a href="/guides">Guides</a>
-      <a href="/#help">How I Help</a>
-      <a href="/#contact" class="cta-link">Contact</a>
-    </div>
-  </nav>
+  <SiteNav />
 
   <slot />
 
@@ -120,53 +112,6 @@ const breadcrumbs = segments.length ? {
 
   a { color: var(--gulf); }
   a:hover { color: var(--gulf-deep); }
-
-  /* Top nav */
-  .topnav {
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0.9rem 1.5rem;
-    background: rgba(253, 252, 249, 0.92);
-    backdrop-filter: saturate(180%) blur(8px);
-    border-bottom: 1px solid var(--line);
-  }
-  .brand {
-    font-family: var(--serif);
-    font-weight: 600;
-    font-size: 1.15rem;
-    color: var(--ink);
-    text-decoration: none;
-    letter-spacing: -0.01em;
-  }
-  .navlinks {
-    display: flex;
-    gap: 1.5rem;
-    align-items: center;
-  }
-  .navlinks a {
-    color: var(--ink-soft);
-    text-decoration: none;
-    font-size: 0.92rem;
-    font-weight: 500;
-    transition: color 0.15s;
-  }
-  .navlinks a:hover { color: var(--gulf); }
-  .navlinks a.cta-link {
-    background: var(--gulf);
-    color: var(--paper);
-    padding: 0.45rem 0.95rem;
-    border-radius: 999px;
-    font-weight: 600;
-  }
-  .navlinks a.cta-link:hover { background: var(--gulf-deep); color: var(--paper); }
-
-  @media (max-width: 640px) {
-    .navlinks a:not(.cta-link) { display: none; }
-  }
 
   /* Buttons (reusable across pages) */
   .btn {
