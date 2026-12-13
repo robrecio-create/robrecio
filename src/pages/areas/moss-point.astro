@@ -1,0 +1,475 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import AreaFaq from '../../components/AreaFaq.astro';
+import { faqs } from '../../data/faqs';
+
+// Facts checked Dec 13, 2026. Sources are listed at the bottom of the page.
+// Fair housing: describe places and amenities only, never who lives here.
+const marketBeats = [
+  {
+    label: 'Some of the lowest prices on the Coast',
+    value: 'Redfin showed a median sale price of about $139,000 in September 2026, based on 27 sales that month. With that few sales, the median can swing month to month, so look at current listings and recent comparable sales for the street you want.',
+  },
+  {
+    label: 'Close to the big employers',
+    value: 'Ingalls Shipbuilding and Chevron\'s refinery are next door in Pascagoula. Inside Moss Point, the Jackson County Aviation Technology Park beside Trent Lott International Airport is home to Northrop Grumman\'s Unmanned Systems Center.',
+  },
+  {
+    label: 'River water means flood homework',
+    value: 'Moss Point sits on two rivers close to the Sound. Flooding here is driven mostly by storm surge, so the flood zone and the elevation of the specific house matter more than anything else on the listing.',
+  },
+];
+---
+
+<SiteLayout
+  title="Moss Point, MS Real Estate & Area Guide | Rob Recio"
+  description="Moss Point, MS area guide: the river city, schools, flood zones and home prices, explained by Mississippi Gulf Coast Realtor Rob Recio."
+  robots="index, follow"
+>
+
+  <main class="guide">
+
+    <header class="guide-hero">
+      <p class="eyebrow">Coast Areas · Jackson County</p>
+      <h1>Moss Point, <em>the river city.</em></h1>
+      <p class="lede">Moss Point is where the <strong>Escatawpa River</strong> meets the <strong>Pascagoula River</strong>, just north of Pascagoula, with I-10 running through its north end. The city calls itself "The River City" and marks 125 years in 2026. It has riverfront parks and boat launches all over town, and some of the <strong>lowest home prices on the Mississippi Gulf Coast</strong>.</p>
+    </header>
+
+    <section class="guide-section">
+      <h2>The town in one paragraph</h2>
+      <p>Moss Point sits in southeastern Jackson County on the east side of the Pascagoula River, with Pascagoula to the south and Escatawpa to the north. About 12,100 people lived here in the 2020 census, and the city was incorporated in 1901. The Escatawpa River runs through the middle of town, and Riverfront Park, with its boardwalk, pier and boat launch, is the city's main gathering spot. I-10 crosses the north end of the city, U.S. 90 forms its southeastern edge, and Trent Lott International Airport is inside the city limits. The Moss Point Historic District is on the National Register of Historic Places, and there's a Mississippi Blues Trail marker on Main Street.</p>
+    </section>
+
+    <section class="guide-section">
+      <h2>Schools</h2>
+      <p>Moss Point is served by the <strong>Moss Point Separate School District</strong>, which earned a <strong>C in the 2025-26 Mississippi accountability results</strong> (released October 2026), with a 96.2% graduation rate. <strong>Moss Point High School earned an A.</strong> The district's score rose that year, but the state changed how grades are calculated. Verify current ratings at <a href="https://www.mdek12.org/" target="_blank" rel="noopener">mdek12.org</a> and the attendance zone for any address with the district.</p>
+    </section>
+
+    <section class="guide-section">
+      <h2>Flood profile, in plain terms</h2>
+      <p>FEMA's flood study for Jackson County says flooding on the Pascagoula River at Moss Point is driven mainly by storm surge, with the Escatawpa studied in detail too. Hurricane Katrina's surge ran 17 to 22 feet from Gulfport to Pascagoula in 2005 and pushed far inland along the rivers, and parts of Moss Point flooded. Flood zones vary by address, so check the specific parcel.</p>
+      <p>Pull the FEMA map for any address at <a href="https://msc.fema.gov" target="_blank" rel="noopener">msc.fema.gov</a>, read my <a href="/guides/coastal-ms-flood-zones">flood-zone guide</a>, and get a flood and wind quote before you write an offer. My <a href="/guides/wind-and-flood-insurance">wind & flood insurance guide</a> covers how the policies stack.</p>
+      <p class="callout"><strong>On prices.</strong> Redfin showed a median sale price of about <strong>$139,000</strong> in September 2026, roughly flat from a year earlier, on 27 sales. Prices move, so check current listings before you count on a number.</p>
+    </section>
+
+    <section class="guide-section">
+      <h2>What every Moss Point buyer or seller should know</h2>
+      <dl class="beats">
+        {marketBeats.map(b => (
+          <div class="beat">
+            <dt>{b.label}</dt>
+            <dd>{b.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <section class="guide-section">
+      <h2>Day-to-day in Moss Point</h2>
+      <ul class="bullets">
+        <li><strong>Riverfront Park:</strong> boardwalk, pier and boat launch on the Escatawpa River.</li>
+        <li><strong>More river access:</strong> Bellview Boat Launch and Sawmill Landing Park on the Escatawpa, plus Khayat Memorial Park with a splash pad and amphitheater.</li>
+        <li><strong>Pascagoula River Audubon Center:</strong> nature trails, a bayou pier and boardwalk and kayak rentals when open. Audubon listed it as temporarily closed for repairs in December 2026, so check before you go.</li>
+        <li><strong>Grand Bay National Wildlife Refuge:</strong> the visitor center on Bayou Heron Road has trails and birding.</li>
+        <li><strong>Events:</strong> River Jamboree at Riverfront Park each May and Christmas by the River each December, with a parade and a lighted boat parade.</li>
+        <li><strong>Getting around:</strong> Pascagoula is next door. Via I-10, the Biloxi area is about 22 miles west and Mobile about 36 miles northeast.</li>
+      </ul>
+    </section>
+
+    <AreaFaq town="Moss Point" faqs={faqs["moss-point"]} />
+
+    <section class="cta-block">
+      <h2>Thinking about Moss Point?</h2>
+      <p>Whether you're comparing Moss Point with Pascagoula and Gautier, checking a street's flood zone, or selling a home here, I'm happy to talk it through. My office is in Pascagoula, right next door.</p>
+      <div class="cta-buttons">
+        <a href="tel:+12283251502" class="btn btn-primary">Call or text Rob at 228-325-1502</a>
+        <a href="mailto:robrecio@gmail.com" class="btn btn-ghost">Email Rob</a>
+      </div>
+      <p class="cta-note">Rob Recio is a licensed Mississippi real estate salesperson (#S-62221) with Real Broker, LLC. This guide is general information about Moss Point as a place to live, not legal, tax or insurance advice.</p>
+    </section>
+
+    <aside class="sources">
+      <h3>Sources & cross-links</h3>
+      <ul>
+        <li>Population (2020 census), geography and history: <a href="https://en.wikipedia.org/wiki/Moss_Point,_Mississippi" target="_blank" rel="noopener">Wikipedia, citing the U.S. Census</a></li>
+        <li>City parks, events and "The River City": <a href="https://cityofmosspoint.org/visit/" target="_blank" rel="noopener">City of Moss Point</a></li>
+        <li>Trent Lott International Airport: <a href="https://cityofmosspoint.org/invest/trent-lott-airport/" target="_blank" rel="noopener">City of Moss Point</a></li>
+        <li>Pascagoula River Audubon Center: <a href="https://www.audubon.org/pascagoula-river" target="_blank" rel="noopener">audubon.org</a> · Grand Bay NWR: <a href="https://www.fws.gov/refuge/grand-bay/visit-us" target="_blank" rel="noopener">fws.gov</a></li>
+        <li>School grades: Mississippi Department of Education 2025-26 results, reported by <a href="https://www.wlox.com/2026/10/15/south-mississippi-schools-earn-top-grades-under-new-mde-standards/" target="_blank" rel="noopener">WLOX, Oct 15, 2026</a></li>
+        <li>Flood study: Jackson County FEMA Flood Insurance Study · FEMA Map Service Center: <a href="https://msc.fema.gov" target="_blank" rel="noopener">msc.fema.gov</a></li>
+        <li>Prices: <a href="https://www.redfin.com/city/12614/MS/Moss-Point/housing-market" target="_blank" rel="noopener">Redfin Moss Point housing market</a>, September 2026</li>
+        <li>Related on this site: <a href="/areas/pascagoula">Pascagoula guide</a> · <a href="/areas/gautier">Gautier guide</a> · <a href="/guides/coastal-ms-flood-zones">Flood zones</a> · <a href="/guides/wind-and-flood-insurance">Wind & flood insurance</a></li>
+      </ul>
+      <p class="sources-note"><strong>Updated December 2026.</strong> Prices, ratings and hours change. Verify before relying on a number.</p>
+    </aside>
+
+  </main>
+
+</SiteLayout>
+
+<style>
+  .guide {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 3rem 1.5rem 4rem;
+  }
+
+  .guide-hero {
+    max-width: var(--max-prose);
+    margin: 0 auto 4rem;
+    text-align: left;
+  }
+  .eyebrow {
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--gulf);
+    margin-bottom: 1.2rem;
+  }
+  .guide-hero h1 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(2.25rem, 4.8vw, 3.4rem);
+    line-height: 1.07;
+    letter-spacing: -0.022em;
+    color: var(--ink);
+  }
+  .guide-hero h1 em {
+    font-style: italic;
+    color: var(--gulf-deep);
+  }
+  .pre-license-banner {
+    margin-top: 1.6rem;
+    padding: 1rem 1.3rem;
+    background: var(--sand);
+    border: 1px solid var(--line-strong);
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
+  }
+  .pre-license-banner p {
+    font-size: 0.93rem;
+    color: var(--ink-soft);
+    line-height: 1.55;
+    margin: 0;
+  }
+  .pre-license-banner strong { color: var(--ink); }
+  .lede {
+    font-size: 1.18rem;
+    color: var(--ink-soft);
+    margin-top: 1.5rem;
+    line-height: 1.6;
+  }
+  .lede strong { color: var(--ink); }
+
+  .guide-section {
+    max-width: var(--max-prose);
+    margin: 0 auto;
+    padding: 2.5rem 0;
+    border-top: 1px solid var(--line);
+  }
+  .guide-section h2 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(1.6rem, 3.2vw, 2.1rem);
+    line-height: 1.15;
+    letter-spacing: -0.018em;
+    color: var(--ink);
+    margin-bottom: 1.2rem;
+  }
+  .guide-section p {
+    font-size: 1.06rem;
+    color: var(--ink-soft);
+    margin-bottom: 1.1rem;
+    line-height: 1.7;
+  }
+  .guide-section p:first-of-type { color: var(--ink); }
+  .guide-section .section-sub {
+    color: var(--ink-soft);
+    font-size: 1.05rem;
+    margin-top: -0.4rem;
+    margin-bottom: 1.8rem;
+  }
+
+  .bullets {
+    margin: 0 0 1.2rem 0;
+    padding-left: 1.4rem;
+    color: var(--ink-soft);
+  }
+  .bullets li {
+    margin-bottom: 0.85rem;
+    line-height: 1.65;
+  }
+  .bullets li strong { color: var(--ink); }
+
+  .callout {
+    background: var(--sand);
+    border-left: 3px solid var(--gulf);
+    padding: 1.1rem 1.3rem;
+    border-radius: 0 8px 8px 0;
+    font-size: 0.98rem !important;
+    color: var(--ink) !important;
+    margin-top: 1.2rem;
+  }
+  .callout strong { color: var(--gulf-deep); }
+
+  /* Hero figure — full prose-max width, just under the lede */
+  .hero-figure {
+    max-width: var(--max);
+    margin: 0 auto 3rem;
+    padding: 0 1.5rem;
+  }
+  .hero-figure img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 14px;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  /* Inline figures — single wide, or 2-up grid */
+  .inline-figure {
+    margin: 1.5rem 0 0.4rem;
+  }
+  .inline-figure img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 10px;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+  .inline-figure-wide img {
+    aspect-ratio: 16 / 9;
+  }
+  .inline-figure figcaption {
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    font-style: italic;
+    margin-top: 0.45rem;
+    text-align: center;
+  }
+  .inline-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+  .inline-pair .inline-figure {
+    margin: 0;
+  }
+  @media (max-width: 640px) {
+    .inline-pair { grid-template-columns: 1fr; }
+  }
+
+  /* Neighborhood grid — 2-up on desktop, 1-up mobile */
+  .neighborhood-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+  .zone-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .zone-card-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+  .zone-card-body {
+    padding: 1.5rem 1.4rem;
+    display: flex;
+    flex-direction: column;
+  }
+  .zone-code {
+    display: inline-block;
+    background: var(--gulf);
+    color: var(--paper);
+    font-family: var(--serif);
+    font-weight: 600;
+    padding: 0.25rem 0.7rem;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.7rem;
+    align-self: flex-start;
+  }
+  .zone-card h3 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 1.22rem;
+    color: var(--ink);
+    margin-bottom: 0.4rem;
+  }
+  .walk-tag {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 0.95rem !important;
+    color: var(--gulf-deep) !important;
+    margin-bottom: 0.7rem !important;
+  }
+  .zone-blurb {
+    font-size: 0.97rem !important;
+    color: var(--ink) !important;
+    margin-bottom: 0.7rem !important;
+    line-height: 1.55 !important;
+  }
+  .zone-detail {
+    font-size: 0.92rem !important;
+    color: var(--ink-soft) !important;
+    line-height: 1.55 !important;
+    margin-bottom: 0 !important;
+  }
+  @media (max-width: 760px) {
+    .neighborhood-grid { grid-template-columns: 1fr; }
+  }
+
+  /* Schools — simple row layout */
+  .school-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin: 1.2rem 0 1rem;
+    padding: 1.2rem 1.4rem;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+  .school-row {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 1rem;
+    align-items: baseline;
+  }
+  .school-level {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+    color: var(--gulf);
+  }
+  .school-name {
+    font-size: 0.98rem;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  .school-note {
+    font-size: 0.92rem !important;
+    color: var(--ink-soft) !important;
+    font-style: italic;
+  }
+  @media (max-width: 560px) {
+    .school-row { grid-template-columns: 1fr; gap: 0.1rem; }
+  }
+
+  /* Market beats — definition list */
+  .beats {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 1.2rem;
+  }
+  .beat {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--gulf);
+    border-radius: 0 10px 10px 0;
+    padding: 1rem 1.3rem;
+  }
+  .beat dt {
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+    color: var(--gulf-deep);
+    margin-bottom: 0.3rem;
+  }
+  .beat dd {
+    font-size: 0.98rem;
+    color: var(--ink);
+    line-height: 1.6;
+  }
+
+  .cta-block {
+    max-width: var(--max-prose);
+    margin: 4rem auto 0;
+    padding: 2.5rem 2rem;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    text-align: center;
+  }
+  .cta-block h2 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 1.8rem;
+    color: var(--ink);
+    margin-bottom: 0.8rem;
+  }
+  .cta-block p {
+    color: var(--ink-soft);
+    font-size: 1.05rem;
+    margin-bottom: 1.5rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .cta-buttons {
+    display: flex;
+    gap: 0.8rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+  }
+  .cta-note {
+    font-size: 0.82rem !important;
+    color: var(--ink-soft) !important;
+    font-style: italic;
+    margin-bottom: 0 !important;
+  }
+
+  .sources {
+    max-width: var(--max-prose);
+    margin: 3rem auto 0;
+    padding: 1.6rem 1.8rem;
+    background: var(--sand);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+  .sources h3 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--ink);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 0.8rem;
+  }
+  .sources ul {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 1rem;
+  }
+  .sources li {
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+    padding: 0.35rem 0;
+    border-bottom: 1px dashed var(--line-strong);
+  }
+  .sources li:last-child { border-bottom: none; }
+  .sources-note {
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    font-style: italic;
+    margin: 0;
+  }
+</style>

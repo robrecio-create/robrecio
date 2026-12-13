@@ -1,0 +1,58 @@
+---
+// Real Google reviews, word for word. See src/data/reviews.ts.
+import { reviews, GOOGLE_REVIEWS_URL, GOOGLE_REVIEW_COUNT, GOOGLE_RATING } from "../data/reviews";
+interface Props { heading?: string; limit?: number }
+const { heading = "What clients say", limit = reviews.length } = Astro.props;
+const shown = reviews.slice(0, limit);
+---
+
+<section class="reviews" id="reviews" aria-labelledby="reviews-heading">
+  <p class="section-eyebrow">Google reviews</p>
+  <h2 id="reviews-heading">{heading}</h2>
+  <p class="rating-line">
+    <span class="stars" aria-hidden="true">★★★★★</span>
+    <strong>{GOOGLE_RATING}</strong> from {GOOGLE_REVIEW_COUNT} reviews on Google
+  </p>
+  <ul class="review-grid">
+    {shown.map((r) => (
+      <li class="review-card">
+        <blockquote>
+          <p>“{r.quote}”</p>
+        </blockquote>
+        <p class="review-meta"><span class="stars small" aria-label="5 out of 5 stars">★★★★★</span> {r.name} · {r.when}</p>
+      </li>
+    ))}
+  </ul>
+  <p class="review-links">
+    <a href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener">Read all my reviews on Google →</a>
+  </p>
+</section>
+
+<style>
+  .reviews { padding: 5rem 0; border-top: 1px solid var(--line); }
+  .reviews .section-eyebrow {
+    font-size: 0.78rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.14em; color: var(--gulf); margin-bottom: 0.6rem;
+  }
+  .reviews h2 {
+    font-family: var(--serif); font-weight: 600;
+    font-size: clamp(2rem, 4.6vw, 3rem); letter-spacing: -0.02em; line-height: 1.08; color: var(--ink);
+  }
+  .rating-line { margin: 0.9rem 0 2rem; color: var(--ink-soft); font-size: 1.02rem; }
+  .rating-line strong { color: var(--ink); }
+  .stars { color: #e3a008; letter-spacing: 0.08em; margin-right: 0.35rem; }
+  .stars.small { font-size: 0.85rem; margin-right: 0.25rem; }
+  .review-grid {
+    list-style: none; padding: 0;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.1rem;
+  }
+  .review-card {
+    background: var(--paper); border: 1px solid var(--line); border-radius: 14px;
+    padding: 1.6rem 1.6rem 1.3rem; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .review-card blockquote p { font-size: 1rem; line-height: 1.65; color: var(--ink); }
+  .review-meta { margin-top: 1rem; font-size: 0.88rem; color: var(--ink-soft); font-weight: 500; }
+  .review-links { margin-top: 1.6rem; }
+  .review-links a { font-weight: 600; color: var(--gulf); text-decoration: none; }
+  .review-links a:hover { color: var(--gulf-deep); }
+</style>

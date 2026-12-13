@@ -1,0 +1,41 @@
+---
+// Short FAQ for an area page, plus FAQPage structured data.
+// Fair housing: answers describe places, amenities and official sources, never who lives there.
+interface Props { town: string; faqs: { q: string; a: string }[] }
+const { town, faqs } = Astro.props;
+const strip = (html: string) => html.replace(/<[^>]+>/g, "");
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: strip(f.a) },
+  })),
+};
+---
+
+<section class="guide-section faq" aria-labelledby="faq-heading">
+  <h2 id="faq-heading">{town} questions people ask</h2>
+  <div class="faq-list">
+    {faqs.map((f) => (
+      <details class="faq-item">
+        <summary>{f.q}</summary>
+        <p set:html={f.a} />
+      </details>
+    ))}
+  </div>
+</section>
+<script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+
+<style>
+  .faq-list { display: flex; flex-direction: column; gap: 0.7rem; margin-top: 0.4rem; }
+  .faq-item {
+    background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 0.95rem 1.2rem;
+  }
+  .faq-item summary {
+    cursor: pointer; font-weight: 600; color: var(--ink); font-size: 1.02rem; line-height: 1.45;
+  }
+  .faq-item[open] summary { margin-bottom: 0.6rem; }
+  .faq-item p { font-size: 0.99rem !important; color: var(--ink-soft) !important; margin: 0 !important; line-height: 1.65; }
+</style>

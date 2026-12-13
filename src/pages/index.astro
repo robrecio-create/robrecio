@@ -2,29 +2,19 @@
 import ContactForm from '../components/ContactForm.astro';
 import SiteNav from '../components/SiteNav.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import Reviews from '../components/Reviews.astro';
 import { agentSchema } from '../lib/schema';
+import { BROKER_NAME, BROKER_PHONE_LABEL, BROKER_PHONE_HREF } from '../lib/links';
+import { GOOGLE_REVIEW_COUNT, GOOGLE_RATING } from '../data/reviews';
 import { PHONE_HREF, PHONE_LABEL, SEARCH_URL, VALUE_URL } from '../lib/links';
 
+// Only The Seawall stays: it's Rob's local Coast guide and links back here.
+// Sudsy, MapPulse and the county directories were moved off the real estate site (Dec 2026).
 const ventures = [
   {
-    name: "SudsyCo Rentals",
-    url: "https://www.sudsycorentals.com",
-    description: "Washer & dryer rentals on the Gulf Coast.",
-  },
-  {
-    name: "MapPulse Agency",
-    url: "https://www.mappulse.agency",
-    description: "Gulf Coast local SEO.",
-  },
-  {
-    name: "Jackson County MS Connect",
-    url: "https://www.jacksoncountyms.com",
-    description: "Local business directories — Jackson, Harrison & Hancock counties.",
-  },
-  {
     name: "The Seawall",
-    url: "https://theseawallms.com",
-    description: "Twice-weekly newsletter for the MS Gulf Coast.",
+    url: "https://www.theseawallms.com",
+    description: "Rob's local guide to living on the Mississippi Gulf Coast.",
   },
 ];
 
@@ -36,9 +26,9 @@ const areas = [
   { name: "D'Iberville", slug: "diberville", ready: true },
   { name: "Gautier", slug: "gautier", ready: true },
   { name: "Long Beach", slug: "long-beach", ready: true },
-  { name: "Pascagoula", slug: "pascagoula", ready: false },
+  { name: "Pascagoula", slug: "pascagoula", ready: true },
   { name: "Pass Christian", slug: "pass-christian", ready: true },
-  { name: "Moss Point", slug: "moss-point", ready: false },
+  { name: "Moss Point", slug: "moss-point", ready: true },
   { name: "Bay St. Louis", slug: "bay-st-louis", ready: true },
   { name: "Waveland", slug: "waveland", ready: true },
   { name: "Diamondhead", slug: "diamondhead", ready: true },
@@ -94,7 +84,7 @@ const areas = [
     <div class="hero-content">
       <p class="eyebrow">Mississippi Gulf Coast · Licensed with Real Broker, LLC</p>
       <h1>Your Mississippi Gulf Coast real estate agent —<br/><em>local, honest, ready when you are.</em></h1>
-      <p class="lede">Two decades on the Coast by choice. Builder, business owner, neighbor — and your real estate agent for the next move.</p>
+      <p class="lede">21 years on the Coast by choice. Builder, business owner, neighbor — and your real estate agent for the next move.</p>
       <div class="hero-cta">
         <a href={PHONE_HREF} class="btn btn-primary">Call or text Rob · {PHONE_LABEL}</a>
         <a href={SEARCH_URL} target="_blank" rel="noopener" class="btn btn-ghost-light">Search homes</a>
@@ -116,14 +106,33 @@ const areas = [
           <img src="/rob-hero.jpg" alt="Rob Recio, Ocean Springs, Mississippi real estate agent" width="800" height="900" loading="lazy" />
         </div>
         <div class="about-body">
-          <p>I'm Rob Recio. I moved to Ocean Springs from California in March 2005 — five months before Hurricane Katrina pretty much wiped our house off the map. We stayed. Twenty years later, the Coast is home, and Carla and I are raising Drake and Quinn here.</p>
+          <p>I'm Rob Recio. I moved to Ocean Springs from California in March 2005 — five months before Hurricane Katrina pretty much wiped our house off the map. We stayed. Twenty-one years later, the Coast is home, and Carla and I are raising Drake and Quinn here.</p>
           <p>I came to Mississippi to build a better life — and built businesses. That same year I bought <strong>Chandeleur Outfitters</strong>, ran it for sixteen years, opened a second location at Edgewater Mall, and sold it in 2021. Along the way I built a <strong>tax franchise</strong> to over 700 clients and started <strong>Zoofari</strong>, a motorized animal scooter operation that grew to eight locations in malls nationwide.</p>
-          <p>What twenty years of operating on the Coast taught me is what makes this place work — the neighborhoods, the schools, the small operators, the rhythm of summer and storm season, and what people are really looking for when they say they want to <em>live on the Coast</em>.</p>
+          <p>What two decades of operating on the Coast taught me is what makes this place work — the neighborhoods, the schools, the small operators, the rhythm of summer and storm season, and what people are really looking for when they say they want to <em>live on the Coast</em>.</p>
           <p>That local know-how is exactly what I bring to real estate. I'm a licensed Mississippi salesperson (License #S-62221) with Real Broker, LLC — here to help you buy or sell on the Coast. Let's talk.</p>
           <p class="signoff">— Rob</p>
         </div>
       </div>
     </section>
+
+
+    <!-- Quick facts (plain, checkable facts AI tools and Google quote) -->
+    <section id="facts" class="facts" aria-labelledby="facts-heading">
+      <div class="section-header">
+        <p class="section-eyebrow">Quick facts</p>
+        <h2 id="facts-heading">Rob Recio at a glance.</h2>
+      </div>
+      <dl class="facts-grid">
+        <div><dt>On the Coast</dt><dd>21 years living and running businesses on the Mississippi Gulf Coast, since 2005</dd></div>
+        <div><dt>License</dt><dd>Licensed Mississippi real estate salesperson, #S-62221</dd></div>
+        <div><dt>Brokerage</dt><dd>{BROKER_NAME} · Pascagoula office · <a href={BROKER_PHONE_HREF}>{BROKER_PHONE_LABEL}</a></dd></div>
+        <div><dt>Areas served</dt><dd>Ocean Springs, Biloxi and Gulfport first, and every town on the Mississippi Gulf Coast</dd></div>
+        <div><dt>Google rating</dt><dd>{GOOGLE_RATING} stars from {GOOGLE_REVIEW_COUNT} Google reviews</dd></div>
+        <div><dt>Contact</dt><dd>Call or text Rob at <a href={PHONE_HREF}>228-325-1502</a> · <a href="mailto:robrecio@gmail.com">robrecio@gmail.com</a></dd></div>
+      </dl>
+    </section>
+
+    <Reviews />
 
     <!-- Areas -->
     <section id="areas" class="areas">
@@ -175,9 +184,9 @@ const areas = [
           <p class="contact-label">Call or text</p>
           <p class="contact-value">(228) 325-1502</p>
         </a>
-        <a href="mailto:rob@robrecio.com" class="contact-card">
+        <a href="mailto:robrecio@gmail.com" class="contact-card">
           <p class="contact-label">Email</p>
-          <p class="contact-value">rob@robrecio.com</p>
+          <p class="contact-value">robrecio@gmail.com</p>
         </a>
       </div>
 
@@ -189,7 +198,7 @@ const areas = [
 
   <!-- Other Ventures -->
   <section class="ventures">
-    <p class="ventures-label">My other Gulf Coast projects:</p>
+    <p class="ventures-label">My local Coast guide:</p>
     <ul>
       {ventures.map(v => (
         <li><a href={v.url} target="_blank" rel="noopener">{v.name}</a></li>
@@ -599,6 +608,22 @@ const areas = [
     color: var(--gulf);
     border-color: var(--gulf);
   }
+
+
+  /* Quick facts */
+  .facts { padding: 5rem 0; border-top: 1px solid var(--line); }
+  .facts-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.9rem;
+  }
+  .facts-grid div {
+    background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 1.1rem 1.3rem;
+  }
+  .facts-grid dt {
+    font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.12em; font-weight: 600;
+    color: var(--gulf); margin-bottom: 0.35rem;
+  }
+  .facts-grid dd { color: var(--ink); font-size: 1rem; line-height: 1.5; }
+  .facts-grid a { color: var(--gulf); text-decoration: none; font-weight: 600; }
 
   /* Footer */
 

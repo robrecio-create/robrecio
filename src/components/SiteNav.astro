@@ -1,11 +1,11 @@
 ---
 // Site-wide navigation: desktop links, a phone menu, and a sticky
 // call / search / home-value bar on phones and small tablets.
-import { PHONE_HREF, PHONE_LABEL, SEARCH_URL, VALUE_URL } from "../lib/links";
+import { PHONE_HREF, PHONE_LABEL, SEARCH_URL, VALUE_URL, BROKER_NAME } from "../lib/links";
 ---
 
 <nav class="topnav">
-  <a href="/" class="brand">Rob Recio</a>
+  <a href="/" class="brand">Rob Recio <span class="brand-broker">{BROKER_NAME}</span></a>
 
   <div class="navlinks">
     <a href="/#about">About</a>
@@ -73,6 +73,19 @@ import { PHONE_HREF, PHONE_LABEL, SEARCH_URL, VALUE_URL } from "../lib/links";
     text-decoration: none;
     letter-spacing: -0.01em;
     white-space: nowrap;
+  }
+  /* MREC Rule 1601-3.3: brokerage name shown no smaller than Rob's name. */
+  .brand-broker {
+    font-size: 1em;
+    font-weight: 600;
+    color: var(--ink-soft);
+    margin-left: 0.35rem;
+    padding-left: 0.5rem;
+    border-left: 1px solid var(--line-strong);
+  }
+  @media (max-width: 420px) {
+    .brand { white-space: normal; line-height: 1.2; }
+    .brand-broker { display: block; margin-left: 0; padding-left: 0; border-left: 0; }
   }
   .navlinks {
     display: flex;

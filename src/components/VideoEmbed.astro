@@ -1,0 +1,89 @@
+---
+// YouTube video with a light click-to-play cover (loads YouTube only on click),
+// a written summary for readers and search engines, and VideoObject structured data.
+interface Props {
+  id: string;            // YouTube video id
+  title: string;         // exact YouTube title
+  uploadDate: string;    // YYYY-MM-DD
+  duration: string;      // ISO 8601, e.g. PT7M7S
+  summary: string;       // short written summary drawn from the video
+  chapters?: { t: string; label: string }[];
+}
+const { id, title, uploadDate, duration, summary, chapters = [] } = Astro.props;
+const thumb = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+const watch = `https://www.youtube.com/watch?v=${id}`;
+const videoSchema = {
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  name: title,
+  description: summary,
+  thumbnailUrl: thumb,
+  uploadDate,
+  duration,
+  contentUrl: watch,
+  embedUrl: `https://www.youtube-nocookie.com/embed/${id}`,
+  author: { "@id": "https://www.robrecio.com/#agent" },
+};
+---
+
+<figure class="video-embed">
+  <div class="video-frame" data-video-id={id}>
+    <button type="button" class="video-cover" aria-label={`Play video: ${title}`}>
+      <img src={thumb} alt="" loading="lazy" width="480" height="360" />
+      <span class="play" aria-hidden="true">▶</span>
+    </button>
+  </div>
+  <figcaption>
+    <p class="video-title"><a href={watch} target="_blank" rel="noopener">{title}</a></p>
+    <p class="video-summary">{summary}</p>
+    {chapters.length > 0 && (
+      <details class="video-chapters">
+        <summary>What the video covers</summary>
+        <ul>
+          {chapters.map((c) => <li><span>{c.t}</span> {c.label}</li>)}
+        </ul>
+      </details>
+    )}
+  </figcaption>
+</figure>
+<script type="application/ld+json" set:html={JSON.stringify(videoSchema)} />
+
+<script>
+  document.querySelectorAll<HTMLElement>(".video-frame").forEach((frame) => {
+    const btn = frame.querySelector("button");
+    btn?.addEventListener("click", () => {
+      const id = frame.dataset.videoId;
+      const iframe = document.createElement("iframe");
+      iframe.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+      iframe.title = btn.getAttribute("aria-label") ?? "YouTube video";
+      iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+      iframe.allowFullscreen = true;
+      frame.replaceChildren(iframe);
+    });
+  });
+</script>
+
+<style>
+  .video-embed { margin: 1.5rem 0 0.5rem; }
+  .video-frame {
+    position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #0e1c2b;
+  }
+  .video-frame :global(iframe) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .video-cover { all: unset; cursor: pointer; position: absolute; inset: 0; display: block; }
+  .video-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .play {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 72px; height: 72px; border-radius: 50%; background: rgba(14, 28, 43, 0.82); color: #fff;
+    display: flex; align-items: center; justify-content: center; font-size: 1.6rem; padding-left: 5px;
+  }
+  .video-cover:hover .play, .video-cover:focus-visible .play { background: var(--gulf); }
+  .video-cover:focus-visible { outline: 3px solid var(--gulf); outline-offset: 2px; }
+  figcaption { margin-top: 0.9rem; }
+  .video-title { font-weight: 600; margin-bottom: 0.4rem !important; color: var(--ink) !important; }
+  .video-title a { text-decoration: none; }
+  .video-summary { font-size: 1rem !important; color: var(--ink-soft) !important; }
+  .video-chapters summary { cursor: pointer; font-weight: 600; color: var(--gulf); font-size: 0.95rem; }
+  .video-chapters ul { list-style: none; padding: 0.6rem 0 0; margin: 0; }
+  .video-chapters li { font-size: 0.93rem; color: var(--ink-soft); padding: 0.2rem 0; }
+  .video-chapters li span { display: inline-block; min-width: 3rem; font-variant-numeric: tabular-nums; color: var(--ink); }
+</style>

@@ -13,8 +13,15 @@ export const agentSchema = {
   url: "https://www.robrecio.com",
   image: "https://www.robrecio.com/rob-hero.jpg",
   telephone: "+1-228-325-1502",
-  email: "rob@robrecio.com",
+  email: "robrecio@gmail.com",
   identifier: "Mississippi Real Estate Salesperson License #S-62221",
+  hasCredential: {
+    "@type": "EducationalOccupationalCredential",
+    credentialCategory: "license",
+    name: "Mississippi Real Estate Salesperson License #S-62221",
+    recognizedBy: { "@type": "GovernmentOrganization", name: "Mississippi Real Estate Commission" },
+  },
+  // Rob's words (Dec 2026): 21 years living and running businesses on the Coast, since 2005.
   worksFor: {
     "@type": "RealEstateAgent",
     name: BROKER_NAME,
@@ -34,16 +41,17 @@ export const agentSchema = {
     "Jackson County, MS", "Harrison County, MS", "Hancock County, MS",
   ].map((name) => ({ "@type": "Place", name })),
   knowsAbout: [
+    "Pascagoula and Moss Point real estate",
     "Mississippi Gulf Coast real estate",
     "Relocating to the Mississippi Gulf Coast",
     "Flood zones and coastal insurance",
     "Buying and selling homes in Ocean Springs, Biloxi and Gulfport",
   ],
+  // Only profiles confirmed as Rob's (Dec 13, 2026). Add Realtor.com, Zillow and Homes.com
+  // once their profile addresses are confirmed.
   sameAs: [
     "https://www.youtube.com/@msgulfcoastliving",
     "https://msgulfcoast.searchonlinelistings.ca/",
-    "https://connectgroupreal.com/",
-    "https://zenlist.com/rob.recio.lhgvnygx",
     "https://www.google.com/maps/place/Rob+Recio/data=!4m2!3m1!1s0x0:0x9c04a02923574e96",
   ],
 };
