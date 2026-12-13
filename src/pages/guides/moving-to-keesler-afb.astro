@@ -1,0 +1,334 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import AreaFaq from '../../components/AreaFaq.astro';
+
+// Every fact below has its source in the Sources box at the bottom of the page (all read Dec 13, 2026).
+// Fair housing: this page describes places, drive times, programs and official data.
+// It never says who lives in a town or which town is "for" anyone.
+
+const drives = [
+  { to: 'Downtown Biloxi (Biloxi Lighthouse)', miles: '~2.6', mins: '~7' },
+  { to: "D'Iberville", miles: '~5.4', mins: '~12' },
+  { to: 'Ocean Springs', miles: '~7.8', mins: '~17' },
+  { to: 'Gulfport', miles: '~10.5', mins: '~20' },
+  { to: 'Long Beach', miles: '~14.4', mins: '~28' },
+  { to: 'Diamondhead', miles: '~32.5', mins: '~43' },
+];
+
+const faqs = [
+  { q: 'What is the BAH at Keesler Air Force Base?', a: 'It depends on your rank and whether you have dependents. Look up your exact rate on the official <a href="https://www.travel.dod.mil/Allowances/Basic-Allowance-for-Housing/BAH-Rate-Lookup/" target="_blank" rel="noopener">DoD BAH rate lookup</a> using a Keesler-area ZIP code such as 39534. 2026 rates took effect January 1, 2026, with an average increase of 4.2% nationwide.' },
+  { q: 'Is there base housing at Keesler?', a: 'Yes. Hunt Communities owns the family housing at Keesler, about 1,028 three- and four-bedroom single-family homes and duplexes. The Military Housing Office is at 500 Fisher St, Room 214, and also runs a rental partnership program that can waive some deposits and application fees.' },
+  { q: 'Which schools serve Keesler?', a: 'Biloxi Public Schools buses children who live in Keesler housing. If you live off base, the district depends on the address. Biloxi, Ocean Springs, Gulfport, Harrison County, Jackson County and Long Beach districts all earned an A for 2025-26. Grades are on <a href="https://www.mdek12.org/" target="_blank" rel="noopener">mdek12.org</a>.' },
+  { q: 'Does Mississippi tax military pay?', a: 'For Mississippi residents, combat-zone pay and the first $15,000 of certain Guard and Reserve pay are exempt, and military retired pay is exempt. Other military pay is taxed. A spouse here only because of the service member\'s orders can keep their home-state residency. Check your own situation with the base legal office or a tax professional.' },
+  { q: 'How far is Keesler from Ocean Springs and Gulfport?', a: 'About 17 minutes to Ocean Springs and about 20 minutes to Gulfport. Downtown Biloxi is about 7 minutes away. Drive times are approximate.' },
+];
+---
+
+<SiteLayout
+  title="Moving to the Mississippi Gulf Coast for Keesler AFB | Rob Recio"
+  description="PCSing to Keesler Air Force Base in Biloxi: BAH lookup, base housing, gates, drive times to nearby towns, schools, VA loans, Mississippi taxes and flood insurance."
+  robots="index, follow"
+>
+
+  <main class="guide">
+
+    <header class="guide-hero">
+      <p class="eyebrow">Coast Guides · Keesler AFB</p>
+      <h1>Moving to the Coast for Keesler, <em>what to know before you pick a house.</em></h1>
+
+      <aside class="pre-license-banner" role="note" aria-label="License notice">
+        <p><strong>Heads up.</strong> I'm a licensed Mississippi real estate salesperson (License #S-62221) with Real Broker, LLC. General information, not advice.</p>
+      </aside>
+
+      <p class="lede">If you have orders to Keesler, you have a short window to decide where to live. This guide puts the official answers in one place: <strong>housing on and off base, your BAH, drive times, schools, taxes and the insurance costs that surprise people here</strong>. Sources are at the bottom.</p>
+    </header>
+
+    <section class="guide-section">
+      <h2>The base</h2>
+      <p>Keesler Air Force Base is in Biloxi. Its host unit is the 81st Training Wing, the Air Force's electronics training center. Second Air Force is headquartered here too.</p>
+      <ul class="bullets">
+        <li><strong>403rd Wing:</strong> an Air Force Reserve wing. Its 53rd Weather Reconnaissance Squadron, the Hurricane Hunters, flies WC-130J aircraft for the National Hurricane Center.</li>
+        <li><strong>Keesler Medical Center:</strong> run by the 81st Medical Group, one of the largest medical facilities in the Air Force.</li>
+        <li><strong>Gates:</strong> the Division Street gate (with the Visitor Center) and the Pass Road gate are open 24 hours, per Keesler's gate page. White Avenue and Meadows Drive gates are listed as closed. Check the <a href="https://www.keesler.af.mil/Visitors-Center-and-Gate-Hours/" target="_blank" rel="noopener">gate page</a> before your first day, since hours change.</li>
+      </ul>
+    </section>
+
+    <section class="guide-section">
+      <h2>On base or off base</h2>
+      <p>Hunt Communities owns Keesler's family housing: about 1,028 homes, all three- and four-bedroom single-family homes and duplexes. The Military Housing Office is at 500 Fisher St, Room 214. Start with the <a href="https://www.housing.af.mil/Home/Installations/Keesler-AFB/" target="_blank" rel="noopener">Air Force housing page for Keesler</a> and <a href="https://installations.militaryonesource.mil/military-installation/keesler-afb/housing/housing" target="_blank" rel="noopener">Military OneSource</a> for current contacts.</p>
+      <p>If you rent or buy off base, your BAH sets the budget. Look up your exact rate on the official <a href="https://www.travel.dod.mil/Allowances/Basic-Allowance-for-Housing/BAH-Rate-Lookup/" target="_blank" rel="noopener">DoD BAH rate lookup</a> with a Keesler-area ZIP code. 2026 rates took effect January 1, with an average increase of 4.2% nationwide, and rate protection means your rate won't drop while you stay eligible at the same location.</p>
+    </section>
+
+    <section class="guide-section">
+      <h2>Drive times from Keesler</h2>
+      <p class="section-sub">Approximate, from Google Maps at midday, starting from the west side of base.</p>
+      <div class="table-wrap">
+        <table class="compare">
+          <thead>
+            <tr><th scope="col">To</th><th scope="col">Miles</th><th scope="col">Minutes</th></tr>
+          </thead>
+          <tbody>
+            {drives.map((d) => (
+              <tr><th scope="row">{d.to}</th><td>{d.miles}</td><td>{d.mins}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p>Town guides: <a href="/areas/biloxi">Biloxi</a> · <a href="/areas/diberville">D'Iberville</a> · <a href="/areas/ocean-springs">Ocean Springs</a> · <a href="/areas/gulfport">Gulfport</a> · <a href="/areas/long-beach">Long Beach</a> · <a href="/areas/diamondhead">Diamondhead</a>. Torn between the two bigger options east and west of base? See <a href="/guides/ocean-springs-vs-gulfport">Ocean Springs vs Gulfport</a>.</p>
+    </section>
+
+    <section class="guide-section">
+      <h2>Schools</h2>
+      <p>Biloxi Public Schools buses children who live in Keesler housing. Off base, the district depends on the exact address, and a mailing address doesn't always tell you. Every district near the base earned an A for the 2025-26 school year: Biloxi, Ocean Springs, Gulfport, Harrison County, Jackson County and Long Beach. I'll check the district for any address you're considering.</p>
+    </section>
+
+    <section class="guide-section">
+      <h2>Buying with a VA loan</h2>
+      <ul class="bullets">
+        <li><strong>Down payment:</strong> in most cases VA-backed loans don't require one.</li>
+        <li><strong>No PMI</strong> and no prepayment penalty.</li>
+        <li><strong>No funding fee</strong> if you receive VA disability compensation, and in a few other cases listed on the <a href="https://www.va.gov/housing-assistance/home-loans/funding-fee-and-closing-costs/" target="_blank" rel="noopener">VA's funding fee page</a>.</li>
+      </ul>
+      <p>Talk to a lender who closes VA loans on the Coast regularly before you start touring.</p>
+    </section>
+
+    <section class="guide-section">
+      <h2>Mississippi taxes</h2>
+      <ul class="bullets">
+        <li><strong>Military pay:</strong> for Mississippi residents, combat-zone pay and the first $15,000 of certain Guard and Reserve pay are exempt. Other military pay is taxed. Military retired pay is exempt.</li>
+        <li><strong>Spouses:</strong> a spouse living here only because of the service member's orders can keep their home-state residency.</li>
+        <li><strong>Homestead exemption:</strong> if you own and live in the home on January 1, file with the county Tax Assessor between January 1 and April 1. Veterans with a service-connected total disability, and their unremarried surviving spouses, are exempt from all property taxes on their qualifying homestead. Details: <a href="/guides/ms-homestead-exemption">Mississippi homestead exemption</a>.</li>
+      </ul>
+      <p>Keeping another state as your legal residence? Ask the base legal office or a tax professional how that affects you.</p>
+    </section>
+
+    <section class="guide-section">
+      <h2>Flood and wind insurance</h2>
+      <p>Insurance is the cost that surprises people most on the Coast. Most homeowners and renters policies don't cover flood, and a new flood policy usually starts 30 days after you buy it, so don't leave it to closing week. Look up any address on the <a href="https://msc.fema.gov/portal/home" target="_blank" rel="noopener">FEMA Flood Map Service Center</a> and get a real quote before you offer.</p>
+      <p>The Mississippi Insurance Department's Strengthen Mississippi Homes program offers grants of up to $10,000 toward a storm-resistant roof. It opened on the Coast July 1, 2026 for wind pool customers. More in <a href="/guides/wind-and-flood-insurance">wind and flood insurance on the Coast</a>.</p>
+    </section>
+
+    <section class="guide-section">
+      <h2>Help from the base</h2>
+      <p>Keesler's Military &amp; Family Readiness Center runs the relocation program at 500 Fisher St, Room 110 (Sablich Center), with newcomer welcome packages, sponsorship training, a school directory and Child Care for PCS. Military OneSource's <a href="https://planmymove.militaryonesource.mil/" target="_blank" rel="noopener">Plan My Move</a> builds a moving checklist for your dates.</p>
+    </section>
+
+    <AreaFaq town="Keesler move" faqs={faqs} />
+
+    <section class="cta-block">
+      <h2>Got orders to Keesler?</h2>
+      <p>Tell me your report date, your BAH and what matters on your commute, and I'll send you homes that fit, with the flood zone and school district checked on each one.</p>
+      <div class="cta-buttons">
+        <a href="tel:+12283251502" class="btn btn-primary">Call or text Rob at 228-325-1502</a>
+        <a href="mailto:robrecio@gmail.com" class="btn btn-ghost">Email Rob</a>
+      </div>
+      <p class="cta-note">Rob Recio is a licensed Mississippi real estate salesperson (#S-62221) with Real Broker, LLC. Not affiliated with or endorsed by the U.S. Air Force or Department of Defense.</p>
+    </section>
+
+    <aside class="sources">
+      <h3>Sources</h3>
+      <ul>
+        <li>The base and units: <a href="https://www.keesler.af.mil/About-Us/Newcomers/" target="_blank" rel="noopener">Keesler AFB Newcomers</a> · <a href="https://www.keesler.af.mil/Units/" target="_blank" rel="noopener">Keesler units</a> · <a href="https://www.afrc.af.mil/About-Us/Fact-Sheets/Display/Article/4449917/403rd-wing/" target="_blank" rel="noopener">AFRC 403rd Wing fact sheet</a> · <a href="https://health.mil/Military-Health-Topics/DHA-GME/Institutions/Keesler" target="_blank" rel="noopener">Health.mil, Keesler</a></li>
+        <li>Gates: <a href="https://www.keesler.af.mil/Visitors-Center-and-Gate-Hours/" target="_blank" rel="noopener">Keesler Visitor Center and gate hours</a> (page last updated November 2023)</li>
+        <li>Housing: <a href="https://www.housing.af.mil/Home/Installations/Keesler-AFB/" target="_blank" rel="noopener">Air Force Housing, Keesler</a> · <a href="https://installations.militaryonesource.mil/military-installation/keesler-afb/housing/housing" target="_blank" rel="noopener">Military OneSource housing</a></li>
+        <li>BAH: <a href="https://www.aetc.af.mil/News/Article-Display/Article/4359784/department-of-war-releases-2026-basic-allowance-for-housing-rates/" target="_blank" rel="noopener">AETC, 2026 BAH rates</a> · <a href="https://www.travel.dod.mil/Allowances/Basic-Allowance-for-Housing/BAH-Rate-Lookup/" target="_blank" rel="noopener">DoD BAH rate lookup</a></li>
+        <li>Drive times: Google Maps, Dec 13, 2026, approximate.</li>
+        <li>Schools: <a href="https://installations.militaryonesource.mil/military-installation/keesler-afb/education/education" target="_blank" rel="noopener">Military OneSource, Keesler education</a> · <a href="https://www.wlox.com/2026/10/15/south-mississippi-schools-earn-top-grades-under-new-mde-standards/" target="_blank" rel="noopener">WLOX, Oct 15, 2026</a></li>
+        <li>VA loans: <a href="https://www.va.gov/housing-assistance/home-loans/" target="_blank" rel="noopener">VA home loans</a> · <a href="https://www.va.gov/housing-assistance/home-loans/loan-types/purchase-loan/" target="_blank" rel="noopener">VA purchase loan</a> · <a href="https://www.va.gov/housing-assistance/home-loans/funding-fee-and-closing-costs/" target="_blank" rel="noopener">VA funding fee</a></li>
+        <li>Taxes: <a href="https://myairforcebenefits.us.af.mil/Benefit-Library/State/Territory-Benefits/Mississippi" target="_blank" rel="noopener">My Air Force Benefits, Mississippi</a> · <a href="https://www.dor.ms.gov/county-services/homestead-exemption" target="_blank" rel="noopener">MS Department of Revenue, homestead exemption</a> · <a href="https://www.dor.ms.gov/sites/default/files/Military%20Spouse%20Notice%20Updated%203-17-22.pdf" target="_blank" rel="noopener">MS DOR military spouse notice</a></li>
+        <li>Insurance: <a href="https://www.floodsmart.gov/node/4041" target="_blank" rel="noopener">FloodSmart</a> · <a href="https://apps.mid.ms.gov/mitigation/strengthen-mississippi-homes.aspx" target="_blank" rel="noopener">Strengthen Mississippi Homes</a> · <a href="https://www.mid.ms.gov/wp-content/uploads/2026/06/Pressrel061026.pdf" target="_blank" rel="noopener">MID press release, June 2026</a></li>
+        <li>Relocation help: <a href="https://installations.militaryonesource.mil/military-installation/keesler-afb/military-and-family-support-center/relocation-assistance" target="_blank" rel="noopener">Military OneSource, Keesler relocation assistance</a> · <a href="https://www.keesler.af.mil/About-Us/Fact-Sheets/Display/Article/3047503/military-family-readiness-flight/" target="_blank" rel="noopener">Keesler Military &amp; Family Readiness fact sheet</a></li>
+      </ul>
+      <p class="sources-note"><strong>Updated December 2026.</strong> Base pages and rates change. Check the official links before you rely on them.</p>
+    </aside>
+
+  </main>
+
+</SiteLayout>
+
+<style>
+  .guide {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 3rem 1.5rem 4rem;
+  }
+
+  .guide-hero {
+    max-width: var(--max-prose);
+    margin: 0 auto 4rem;
+    text-align: left;
+  }
+  .eyebrow {
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--gulf);
+    margin-bottom: 1.2rem;
+  }
+  .guide-hero h1 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(2.25rem, 4.8vw, 3.4rem);
+    line-height: 1.07;
+    letter-spacing: -0.022em;
+    color: var(--ink);
+  }
+  .guide-hero h1 em {
+    font-style: italic;
+    color: var(--gulf-deep);
+  }
+  .pre-license-banner {
+    margin-top: 1.6rem;
+    padding: 1rem 1.3rem;
+    background: var(--sand);
+    border: 1px solid var(--line-strong);
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
+  }
+  .pre-license-banner p {
+    font-size: 0.93rem;
+    color: var(--ink-soft);
+    line-height: 1.55;
+    margin: 0;
+  }
+  .pre-license-banner strong { color: var(--ink); }
+  .lede {
+    font-size: 1.18rem;
+    color: var(--ink-soft);
+    margin-top: 1.5rem;
+    line-height: 1.6;
+  }
+  .lede strong { color: var(--ink); }
+
+  .guide-section {
+    max-width: var(--max-prose);
+    margin: 0 auto;
+    padding: 2.5rem 0;
+    border-top: 1px solid var(--line);
+  }
+  .guide-section h2 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(1.6rem, 3.2vw, 2.1rem);
+    line-height: 1.15;
+    letter-spacing: -0.018em;
+    color: var(--ink);
+    margin-bottom: 1.2rem;
+  }
+  .guide-section p {
+    font-size: 1.06rem;
+    color: var(--ink-soft);
+    margin-bottom: 1.1rem;
+    line-height: 1.7;
+  }
+  .guide-section p:first-of-type { color: var(--ink); }
+  .guide-section .section-sub {
+    color: var(--ink-soft);
+    font-size: 1.05rem;
+    margin-top: -0.4rem;
+    margin-bottom: 1.8rem;
+  }
+
+  .bullets {
+    margin: 0 0 1.2rem 0;
+    padding-left: 1.4rem;
+    color: var(--ink-soft);
+  }
+  .bullets li {
+    margin-bottom: 0.85rem;
+    line-height: 1.65;
+  }
+  .bullets li strong { color: var(--ink); }
+
+  .callout {
+    background: var(--sand);
+    border-left: 3px solid var(--gulf);
+    padding: 1.1rem 1.3rem;
+    border-radius: 0 8px 8px 0;
+    font-size: 0.98rem !important;
+    color: var(--ink) !important;
+  }
+  .callout strong { color: var(--gulf-deep); }
+
+  .cta-block {
+    max-width: var(--max-prose);
+    margin: 4rem auto 0;
+    padding: 2.5rem 2rem;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    text-align: center;
+  }
+  .cta-block h2 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 1.8rem;
+    color: var(--ink);
+    margin-bottom: 0.8rem;
+  }
+  .cta-block p {
+    color: var(--ink-soft);
+    font-size: 1.05rem;
+    margin-bottom: 1.5rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .cta-buttons {
+    display: flex;
+    gap: 0.8rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+  }
+  .cta-note {
+    font-size: 0.82rem !important;
+    color: var(--ink-soft) !important;
+    font-style: italic;
+    margin-bottom: 0 !important;
+  }
+
+  .sources {
+    max-width: var(--max-prose);
+    margin: 3rem auto 0;
+    padding: 1.6rem 1.8rem;
+    background: var(--sand);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+  .sources h3 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--ink);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 0.8rem;
+  }
+  .sources ul {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 1rem;
+  }
+  .sources li {
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+    padding: 0.35rem 0;
+    border-bottom: 1px dashed var(--line-strong);
+  }
+  .sources li:last-child { border-bottom: none; }
+  .sources-note {
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    font-style: italic;
+    margin: 0;
+  }
+
+  .table-wrap { overflow-x: auto; margin: 0 0 1.4rem; }
+  .compare { width: 100%; border-collapse: collapse; font-size: 0.98rem; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; }
+  .compare th, .compare td { text-align: left; padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--ink-soft); }
+  .compare thead th { color: var(--ink); font-weight: 600; background: var(--sand); }
+  .compare tbody th { color: var(--ink); font-weight: 600; }
+  .compare tr:last-child th, .compare tr:last-child td { border-bottom: none; }
+</style>

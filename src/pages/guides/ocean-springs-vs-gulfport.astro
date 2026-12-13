@@ -1,0 +1,323 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import AreaFaq from '../../components/AreaFaq.astro';
+
+// Every number below has its source in the Sources box at the bottom of the page.
+// Market numbers: MLS United data pulled from Flexmls on Dec 13, 2026 (residential, City field).
+// Fair housing: this page compares places, prices, services and official data. It never says
+// who lives in either city or who a city is "for".
+
+const rows = [
+  { label: 'County', os: 'Jackson County', gp: 'Harrison County' },
+  { label: 'Population (2020 Census)', os: '18,429', gp: '72,926' },
+  { label: 'Land area', os: 'About 11.6 sq mi', gp: 'About 55.6 sq mi' },
+  { label: 'Median sold price, Nov 2026', os: 'About $303,000 (40 sales)', gp: 'About $229,000 (101 sales)' },
+  { label: 'Monthly median sold, Dec 2025 to Nov 2026', os: '$265,000 to $314,000', gp: '$222,500 to $257,900' },
+  { label: 'Active listings, Nov 2026', os: '313', gp: '570' },
+  { label: 'Average days on market, Nov 2026', os: 'About 70', gp: 'About 71' },
+  { label: 'School district grade, 2025-26', os: 'Ocean Springs School District: A', gp: 'Gulfport School District: A' },
+];
+
+const faqs = [
+  { q: 'Is Ocean Springs or Gulfport cheaper?', a: 'Gulfport. In November 2026 the median sold price for homes with a Gulfport city address in the MLS was about $229,000, against about $303,000 for Ocean Springs. Over the last 12 months Gulfport\'s monthly median stayed between $222,500 and $257,900, and Ocean Springs\' between $265,000 and $314,000.' },
+  { q: 'How far apart are Ocean Springs and Gulfport?', a: 'About 17 miles along US-90, roughly 30 to 35 minutes depending on traffic. Taking I-10 is about 7 miles longer. Drive times are approximate.' },
+  { q: 'Which has better schools, Ocean Springs or Gulfport?', a: 'Both districts earned an A for the 2025-26 school year. Some homes with a Gulfport mailing address are in Harrison County School District, and some with an Ocean Springs address are in Jackson County School District (both also rated A), so check the district for the exact address. Grades are on <a href="https://www.mdek12.org/" target="_blank" rel="noopener">mdek12.org</a>.' },
+  { q: 'Which is closer to the airport and the bases?', a: 'Gulfport. Gulfport-Biloxi International is about 11 minutes from Gulfport and about 29 minutes from Ocean Springs. The Naval Construction Battalion Center is in Gulfport. Keesler Air Force Base is about 17 minutes from Ocean Springs and about 22 minutes from Gulfport. Drive times are approximate.' },
+  { q: 'Are Ocean Springs and Gulfport in flood zones?', a: 'Parts of both cities are in FEMA flood zones, and both require floodplain permits for building. Look up the exact address on the <a href="https://msc.fema.gov/portal/search" target="_blank" rel="noopener">FEMA Flood Map Service Center</a> and get an insurance quote before you make an offer.' },
+];
+---
+
+<SiteLayout
+  title="Ocean Springs vs Gulfport, MS: Prices, Schools and Drive Times | Rob Recio"
+  description="Ocean Springs vs Gulfport side by side: November 2026 home prices from the MLS, school grades, drive times, flood zones and what each city is known for."
+  robots="index, follow"
+>
+
+  <main class="guide">
+
+    <header class="guide-hero">
+      <p class="eyebrow">Coast Guides · Town vs Town</p>
+      <h1>Ocean Springs vs Gulfport, <em>side by side.</em></h1>
+
+      <aside class="pre-license-banner" role="note" aria-label="License notice">
+        <p><strong>Heads up.</strong> I'm a licensed Mississippi real estate salesperson (License #S-62221) with Real Broker, LLC. General information, not advice.</p>
+      </aside>
+
+      <p class="lede">I live in Ocean Springs and help buyers and sellers in both cities. Here's how the two compare: <strong>what a home costs in each city right now, how the schools graded, how long the drives are, and what each place is like</strong>. Every number comes from the MLS or an official source, listed at the bottom.</p>
+    </header>
+
+    <section class="guide-section">
+      <h2>The numbers</h2>
+      <p class="section-sub">Market figures are residential listings with each city's address in MLS United (Flexmls), pulled December 13, 2026. A city address can include homes just outside the city limits.</p>
+      <div class="table-wrap">
+        <table class="compare">
+          <thead>
+            <tr><th scope="col"></th><th scope="col">Ocean Springs</th><th scope="col">Gulfport</th></tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr><th scope="row">{r.label}</th><td>{r.os}</td><td>{r.gp}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p>The short version: <strong>Gulfport gets you more house for the money and more homes to choose from</strong>. In November there were 570 active listings with a Gulfport address against 313 in Ocean Springs, and the median sale was about $74,000 lower. Homes sold at about the same pace in both.</p>
+    </section>
+
+    <section class="guide-section">
+      <h2>Ocean Springs</h2>
+      <p>Ocean Springs sits on the east side of Biloxi Bay in Jackson County. It was the first permanent French settlement on the Gulf Coast, in 1699. The center of town is a walkable downtown of shops, galleries and locally owned restaurants, with the Walter Anderson Museum of Art and Shearwater Pottery close by.</p>
+      <ul class="bullets">
+        <li><strong>The water:</strong> Front Beach, Fort Maurepas Park and the harbor. Davis Bayou, part of Gulf Islands National Seashore, is about 3 miles east of downtown with a visitor center, campground, boat launch, trails and a fishing pier.</li>
+        <li><strong>Events:</strong> the Peter Anderson Festival fills downtown every November. The 48th was held Nov 7-8, 2026.</li>
+        <li><strong>No casinos</strong> in the city.</li>
+        <li><strong>Water, sewer and garbage</strong> are billed by the city.</li>
+      </ul>
+      <p>More on the town: <a href="/areas/ocean-springs">Ocean Springs area guide</a>.</p>
+    </section>
+
+    <section class="guide-section">
+      <h2>Gulfport</h2>
+      <p>Gulfport is one of Harrison County's two county seats. It has been a working seaport since 1902, and its downtown has been rebuilt since Katrina.</p>
+      <ul class="bullets">
+        <li><strong>The water:</strong> Jones Park is 60 acres on the harbor with a 319-slip marina, and the ferry to Ship Island leaves from there. The beach runs along US-90.</li>
+        <li><strong>Things to do:</strong> the Mississippi Aquarium (opened 2020) and Island View Casino Resort on West Beach Boulevard.</li>
+        <li><strong>The airport:</strong> Gulfport-Biloxi International is about 11 minutes from Gulfport.</li>
+        <li><strong>Power</strong> comes from Mississippi Power or Coast Electric, depending on the address.</li>
+      </ul>
+      <p>More on the town: <a href="/areas/gulfport">Gulfport area guide</a>.</p>
+    </section>
+
+    <section class="guide-section">
+      <h2>Drive times</h2>
+      <p class="section-sub">Approximate, from Google Maps at midday.</p>
+      <ul class="bullets">
+        <li><strong>Ocean Springs to Gulfport:</strong> about 17 miles on US-90, 30 to 35 minutes.</li>
+        <li><strong>To Gulfport-Biloxi International:</strong> about 29 minutes from Ocean Springs, about 11 from Gulfport.</li>
+        <li><strong>To Keesler Air Force Base:</strong> about 17 minutes from Ocean Springs, about 22 from Gulfport.</li>
+        <li><strong>To the Naval Construction Battalion Center:</strong> about 8 minutes from Gulfport, 36 to 39 from Ocean Springs.</li>
+      </ul>
+    </section>
+
+    <section class="guide-section">
+      <h2>Taxes, flood zones and insurance</h2>
+      <p>Each city's property tax is the city rate plus the county and school rates. Ocean Springs adds to Jackson County's rates and Gulfport to Harrison County's, and the totals change each budget year, so I confirm the current rate with the county tax collector for any home you're serious about. If you'll live in the home, file for the <a href="/guides/ms-homestead-exemption">Mississippi homestead exemption</a> between January 1 and April 1.</p>
+      <p>Parts of both cities are in FEMA flood zones. The zone, the home's elevation and how far it sits from the water drive the insurance bill more than which city it's in. Look up any address on the <a href="https://msc.fema.gov/portal/search" target="_blank" rel="noopener">FEMA Flood Map Service Center</a>, and read <a href="/guides/wind-and-flood-insurance">wind and flood insurance on the Coast</a> before you fall for a house.</p>
+    </section>
+
+    <AreaFaq town="Ocean Springs vs Gulfport" faqs={faqs} />
+
+    <section class="cta-block">
+      <h2>Trying to pick between the two?</h2>
+      <p>Tell me your budget and what your week looks like, and I'll show you what that money buys on each side of the Bay right now.</p>
+      <div class="cta-buttons">
+        <a href="tel:+12283251502" class="btn btn-primary">Call or text Rob at 228-325-1502</a>
+        <a href="mailto:robrecio@gmail.com" class="btn btn-ghost">Email Rob</a>
+      </div>
+      <p class="cta-note">Rob Recio is a licensed Mississippi real estate salesperson (#S-62221) with Real Broker, LLC.</p>
+    </section>
+
+    <aside class="sources">
+      <h3>Sources</h3>
+      <ul>
+        <li>Prices, sales, listings and days on market: MLS United via Flexmls, residential, City field, pulled Dec 13, 2026. Not guaranteed.</li>
+        <li>Population and land area: U.S. Census Bureau, <a href="https://www.census.gov/quickfacts/fact/table/oceanspringscitymississippi,gulfportcitymississippi/PST045224" target="_blank" rel="noopener">QuickFacts</a> (2020 Census).</li>
+        <li>School grades: <a href="https://www.wlox.com/2026/10/15/south-mississippi-schools-earn-top-grades-under-new-mde-standards/" target="_blank" rel="noopener">WLOX, Oct 15, 2026</a>, reporting Mississippi Department of Education 2025-26 grades. District by address: Keesler AFB school guide.</li>
+        <li>Town history and attractions: <a href="https://msgulfcoastheritage.ms.gov/ocean-springs/" target="_blank" rel="noopener">MS Gulf Coast National Heritage Area, Ocean Springs</a> · <a href="https://msgulfcoastheritage.ms.gov/gulfport/" target="_blank" rel="noopener">Gulfport</a> · <a href="https://msgulfcoastheritage.ms.gov/natural/greenways/jones-park/" target="_blank" rel="noopener">Jones Park</a> · <a href="https://www.nps.gov/guis/planyourvisit/davis-bayou-area.htm" target="_blank" rel="noopener">National Park Service, Davis Bayou</a> · <a href="https://www.wlox.com/2026/11/08/thousands-attend-48th-annual-peter-anderson-festival-downtown-ocean-springs/" target="_blank" rel="noopener">WLOX, Peter Anderson Festival</a> · <a href="https://mississippitoday.org/2020/08/31/the-mississippi-aquarium-a-new-jewel-on-the-mississippi-gulf-coast/" target="_blank" rel="noopener">Mississippi Today, Mississippi Aquarium</a> · <a href="https://msgamingcommission.com/images/uploads/Casino_Licensees_List_093024.pdf" target="_blank" rel="noopener">MS Gaming Commission licensee list</a></li>
+        <li>Utilities: <a href="https://www.oceansprings-ms.gov/277/Water-Department" target="_blank" rel="noopener">City of Ocean Springs Water Department</a> · <a href="https://www.gulfport-ms.gov/" target="_blank" rel="noopener">City of Gulfport</a></li>
+        <li>Floodplain: <a href="https://www.oceansprings-ms.gov/162/Building-Department" target="_blank" rel="noopener">Ocean Springs Building Department</a> · <a href="https://msc.fema.gov/portal/search" target="_blank" rel="noopener">FEMA Flood Map Service Center</a></li>
+        <li>Homestead exemption: <a href="https://www.dor.ms.gov/county-services/homestead-exemption" target="_blank" rel="noopener">Mississippi Department of Revenue</a></li>
+      </ul>
+      <p class="sources-note"><strong>Updated December 2026.</strong> Market numbers change every month. Call for the current figures on a specific neighborhood.</p>
+    </aside>
+
+  </main>
+
+</SiteLayout>
+
+<style>
+  .guide {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 3rem 1.5rem 4rem;
+  }
+
+  .guide-hero {
+    max-width: var(--max-prose);
+    margin: 0 auto 4rem;
+    text-align: left;
+  }
+  .eyebrow {
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--gulf);
+    margin-bottom: 1.2rem;
+  }
+  .guide-hero h1 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(2.25rem, 4.8vw, 3.4rem);
+    line-height: 1.07;
+    letter-spacing: -0.022em;
+    color: var(--ink);
+  }
+  .guide-hero h1 em {
+    font-style: italic;
+    color: var(--gulf-deep);
+  }
+  .pre-license-banner {
+    margin-top: 1.6rem;
+    padding: 1rem 1.3rem;
+    background: var(--sand);
+    border: 1px solid var(--line-strong);
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
+  }
+  .pre-license-banner p {
+    font-size: 0.93rem;
+    color: var(--ink-soft);
+    line-height: 1.55;
+    margin: 0;
+  }
+  .pre-license-banner strong { color: var(--ink); }
+  .lede {
+    font-size: 1.18rem;
+    color: var(--ink-soft);
+    margin-top: 1.5rem;
+    line-height: 1.6;
+  }
+  .lede strong { color: var(--ink); }
+
+  .guide-section {
+    max-width: var(--max-prose);
+    margin: 0 auto;
+    padding: 2.5rem 0;
+    border-top: 1px solid var(--line);
+  }
+  .guide-section h2 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(1.6rem, 3.2vw, 2.1rem);
+    line-height: 1.15;
+    letter-spacing: -0.018em;
+    color: var(--ink);
+    margin-bottom: 1.2rem;
+  }
+  .guide-section p {
+    font-size: 1.06rem;
+    color: var(--ink-soft);
+    margin-bottom: 1.1rem;
+    line-height: 1.7;
+  }
+  .guide-section p:first-of-type { color: var(--ink); }
+  .guide-section .section-sub {
+    color: var(--ink-soft);
+    font-size: 1.05rem;
+    margin-top: -0.4rem;
+    margin-bottom: 1.8rem;
+  }
+
+  .bullets {
+    margin: 0 0 1.2rem 0;
+    padding-left: 1.4rem;
+    color: var(--ink-soft);
+  }
+  .bullets li {
+    margin-bottom: 0.85rem;
+    line-height: 1.65;
+  }
+  .bullets li strong { color: var(--ink); }
+
+  .callout {
+    background: var(--sand);
+    border-left: 3px solid var(--gulf);
+    padding: 1.1rem 1.3rem;
+    border-radius: 0 8px 8px 0;
+    font-size: 0.98rem !important;
+    color: var(--ink) !important;
+  }
+  .callout strong { color: var(--gulf-deep); }
+
+  .cta-block {
+    max-width: var(--max-prose);
+    margin: 4rem auto 0;
+    padding: 2.5rem 2rem;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    text-align: center;
+  }
+  .cta-block h2 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 1.8rem;
+    color: var(--ink);
+    margin-bottom: 0.8rem;
+  }
+  .cta-block p {
+    color: var(--ink-soft);
+    font-size: 1.05rem;
+    margin-bottom: 1.5rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .cta-buttons {
+    display: flex;
+    gap: 0.8rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+  }
+  .cta-note {
+    font-size: 0.82rem !important;
+    color: var(--ink-soft) !important;
+    font-style: italic;
+    margin-bottom: 0 !important;
+  }
+
+  .sources {
+    max-width: var(--max-prose);
+    margin: 3rem auto 0;
+    padding: 1.6rem 1.8rem;
+    background: var(--sand);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+  .sources h3 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--ink);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 0.8rem;
+  }
+  .sources ul {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 1rem;
+  }
+  .sources li {
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+    padding: 0.35rem 0;
+    border-bottom: 1px dashed var(--line-strong);
+  }
+  .sources li:last-child { border-bottom: none; }
+  .sources-note {
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    font-style: italic;
+    margin: 0;
+  }
+
+  .table-wrap { overflow-x: auto; margin: 0 0 1.4rem; }
+  .compare { width: 100%; border-collapse: collapse; font-size: 0.98rem; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; }
+  .compare th, .compare td { text-align: left; padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--ink-soft); }
+  .compare thead th { color: var(--ink); font-weight: 600; background: var(--sand); }
+  .compare tbody th { color: var(--ink); font-weight: 600; }
+  .compare tr:last-child th, .compare tr:last-child td { border-bottom: none; }
+</style>

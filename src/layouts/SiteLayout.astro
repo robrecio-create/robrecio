@@ -23,6 +23,7 @@ const crumbNames: Record<string, string> = {
   "food-and-dining": "Food & Dining", "town-guide": "Town Guide",
   "coastal-ms-flood-zones": "Coast Flood Zones", "ms-homestead-exemption": "MS Homestead Exemption",
   "wind-and-flood-insurance": "Wind & Flood Insurance", "ms-property-condition-disclosure": "MS Property Condition Disclosure",
+  "ocean-springs-vs-gulfport": "Ocean Springs vs Gulfport", "moving-to-keesler-afb": "Moving for Keesler AFB",
 };
 const pretty = (s: string) => crumbNames[s] ?? s.split("-").map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
 const breadcrumbs = segments.length ? {
