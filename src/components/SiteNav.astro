@@ -5,7 +5,13 @@ import { PHONE_HREF, PHONE_LABEL, SEARCH_URL, VALUE_URL, BROKER_NAME } from "../
 ---
 
 <nav class="topnav">
-  <a href="/" class="brand">Rob Recio <span class="brand-broker">{BROKER_NAME}</span></a>
+  <a href="/" class="brand" aria-label={`Rob Recio, ${BROKER_NAME}, home`}>
+    <img class="brand-logo" src="/brand/rob-recio-logo-compact.svg" alt="Rob Recio" width="140" height="40" />
+    <span class="brand-broker">
+      <img class="real-mark" src="/brand/real/real-mark-black.webp" alt="" width="51" height="22" />
+      <span>{BROKER_NAME}</span>
+    </span>
+  </a>
 
   <div class="navlinks">
     <a href="/#about">About</a>
@@ -60,32 +66,43 @@ import { PHONE_HREF, PHONE_LABEL, SEARCH_URL, VALUE_URL, BROKER_NAME } from "../
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    padding: 0.9rem 1.5rem;
-    background: rgba(253, 252, 249, 0.92);
+    padding: 0.75rem 1.5rem;
+    background: rgba(243, 238, 228, 0.94);
     backdrop-filter: saturate(180%) blur(8px);
     border-bottom: 1px solid var(--line);
+    box-shadow: inset 0 -2px 0 0 var(--seaglass);
   }
   .brand {
-    font-family: var(--serif);
-    font-weight: 600;
-    font-size: 1.15rem;
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
     color: var(--ink);
     text-decoration: none;
-    letter-spacing: -0.01em;
     white-space: nowrap;
+    flex-shrink: 0;
   }
-  /* MREC Rule 1601-3.3: brokerage name shown no smaller than Rob's name. */
+  .brand-logo { display: block; height: 40px; width: auto; }
+  /* MREC Rule 1601-3.3: brokerage name shown no smaller than Rob's name.
+     The name in the logo is about 14px tall at this size, so the firm name
+     is set at a size whose capitals are at least that tall. */
   .brand-broker {
-    font-size: 1em;
-    font-weight: 600;
-    color: var(--ink-soft);
-    margin-left: 0.35rem;
-    padding-left: 0.5rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding-left: 0.85rem;
     border-left: 1px solid var(--line-strong);
+    font-family: var(--serif);
+    font-size: 1.45rem;
+    font-weight: 600;
+    color: var(--charcoal);
+    letter-spacing: -0.005em;
   }
-  @media (max-width: 420px) {
-    .brand { white-space: normal; line-height: 1.2; }
-    .brand-broker { display: block; margin-left: 0; padding-left: 0; border-left: 0; }
+  .real-mark { display: block; height: 22px; width: auto; border-radius: 2px; }
+  @media (max-width: 600px) {
+    .brand { flex-direction: column; align-items: flex-start; gap: 0.3rem; }
+    .brand-logo { height: 34px; }
+    .brand-broker { padding-left: 0; border-left: 0; font-size: 1.25rem; gap: 0.45rem; }
+    .real-mark { height: 17px; }
   }
   .navlinks {
     display: flex;
@@ -93,22 +110,23 @@ import { PHONE_HREF, PHONE_LABEL, SEARCH_URL, VALUE_URL, BROKER_NAME } from "../
     align-items: center;
   }
   .navlinks a {
-    color: var(--ink-soft);
+    color: var(--charcoal);
     text-decoration: none;
-    font-size: 0.92rem;
-    font-weight: 500;
+    font-size: 0.98rem;
+    font-weight: 600;
     white-space: nowrap;
     transition: color 0.15s;
   }
-  .navlinks a:hover { color: var(--gulf); }
+  .navlinks a:hover { color: var(--navy); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 6px; text-decoration-thickness: 2px; }
+  .navlinks a.cta-link:hover { text-decoration: none; }
   .navlinks a.cta-link {
-    background: var(--gulf);
-    color: var(--paper);
-    padding: 0.45rem 0.95rem;
-    border-radius: 999px;
+    background: var(--navy);
+    color: var(--bg);
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
     font-weight: 600;
   }
-  .navlinks a.cta-link:hover { background: var(--gulf-deep); color: var(--paper); }
+  .navlinks a.cta-link:hover { background: var(--gulf-deep); color: var(--bg); }
 
   /* Phone menu (hidden on desktop) */
   .mobile-menu { display: none; position: relative; }
@@ -120,7 +138,7 @@ import { PHONE_HREF, PHONE_LABEL, SEARCH_URL, VALUE_URL, BROKER_NAME } from "../
     gap: 0.5rem;
     padding: 0.45rem 0.9rem;
     border: 1px solid var(--line-strong);
-    border-radius: 999px;
+    border-radius: 6px;
     font-size: 0.92rem;
     font-weight: 600;
     color: var(--ink);
@@ -139,7 +157,7 @@ import { PHONE_HREF, PHONE_LABEL, SEARCH_URL, VALUE_URL, BROKER_NAME } from "../
     background: var(--paper);
     border: 1px solid var(--line);
     border-radius: 14px;
-    box-shadow: 0 12px 32px rgba(14, 28, 43, 0.16);
+    box-shadow: 0 12px 32px rgba(31, 58, 77, 0.18);
     padding: 0.5rem;
   }
   .mobile-panel a {
@@ -151,8 +169,8 @@ import { PHONE_HREF, PHONE_LABEL, SEARCH_URL, VALUE_URL, BROKER_NAME } from "../
   }
   .mobile-panel a:hover { background: var(--sand); }
   .mobile-panel a.panel-cta {
-    background: var(--gulf);
-    color: var(--paper);
+    background: var(--navy);
+    color: var(--bg);
     font-weight: 600;
     text-align: center;
     margin-bottom: 0.35rem;
@@ -161,7 +179,7 @@ import { PHONE_HREF, PHONE_LABEL, SEARCH_URL, VALUE_URL, BROKER_NAME } from "../
   /* Sticky quick-action bar (phones and small tablets) */
   .mobile-actions { display: none; }
 
-  @media (max-width: 1100px) {
+  @media (max-width: 1240px) {
     .navlinks { display: none; }
     .mobile-menu { display: block; }
     .mobile-actions {
@@ -174,7 +192,7 @@ import { PHONE_HREF, PHONE_LABEL, SEARCH_URL, VALUE_URL, BROKER_NAME } from "../
       grid-template-columns: 1.2fr 1fr 1fr;
       gap: 0.5rem;
       padding: 0.6rem 0.75rem calc(0.6rem + env(safe-area-inset-bottom));
-      background: rgba(253, 252, 249, 0.96);
+      background: rgba(243, 238, 228, 0.97);
       backdrop-filter: saturate(180%) blur(8px);
       border-top: 1px solid var(--line);
     }
@@ -184,7 +202,7 @@ import { PHONE_HREF, PHONE_LABEL, SEARCH_URL, VALUE_URL, BROKER_NAME } from "../
       justify-content: center;
       min-height: 44px;
       padding: 0.5rem;
-      border-radius: 999px;
+      border-radius: 6px;
       border: 1px solid var(--line-strong);
       color: var(--ink);
       background: var(--paper);
@@ -195,9 +213,9 @@ import { PHONE_HREF, PHONE_LABEL, SEARCH_URL, VALUE_URL, BROKER_NAME } from "../
       line-height: 1.2;
     }
     .mobile-actions a.ma-primary {
-      background: var(--gulf);
-      border-color: var(--gulf);
-      color: var(--paper);
+      background: var(--navy);
+      border-color: var(--navy);
+      color: var(--bg);
     }
     :global(body) { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
   }

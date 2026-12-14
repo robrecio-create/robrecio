@@ -1,4 +1,5 @@
 ---
+import '../styles/brand.css';
 import ContactForm from '../components/ContactForm.astro';
 import SiteNav from '../components/SiteNav.astro';
 import SiteFooter from '../components/SiteFooter.astro';
@@ -57,7 +58,11 @@ const areas = [
   <script type="application/ld+json" set:html={JSON.stringify(agentSchema)} />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Zilla+Slab:ital,wght@0,500;0,600;1,600&display=swap" rel="stylesheet" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta name="theme-color" content="#1F3A4D" />
 </head>
 <body>
 
@@ -215,18 +220,24 @@ const areas = [
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
-    --bg: #fdfcf9;
+    /* Rob Recio brand (Brand Direction, Dec 14 2026) */
+    --navy: #1F3A4D;        /* Gulf Navy: headlines, buttons, phone number */
+    --seaglass: #6E9C9F;    /* Sea Glass: shapes and section blocks, never small text */
+    --seaglass-tint: #E4ECEA;
+    --gold: #B8894F;        /* Marsh Gold: thin lines and icons, one accent per piece */
+    --charcoal: #2E3236;    /* Charcoal: body text */
+    --bg: #F3EEE4;          /* Sand */
     --paper: #ffffff;
-    --ink: #0e1c2b;
-    --ink-soft: #41546b;
-    --line: #e8e4dd;
-    --line-strong: #d8d2c8;
-    --sand: #f4efe6;
-    --gulf: #2a6f8c;
-    --gulf-deep: #1e5168;
-    --accent: #c87a3f;
-    --serif: 'Fraunces', Georgia, serif;
-    --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --ink: #1F3A4D;
+    --ink-soft: #3F454A;
+    --line: #E0D7C6;
+    --line-strong: #CBBFA9;
+    --sand: #EAE2D2;
+    --gulf: #1F3A4D;
+    --gulf-deep: #142836;
+    --accent: #B8894F;
+    --serif: 'Zilla Slab', Georgia, serif;
+    --sans: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     --max: 1180px;
   }
 
@@ -234,7 +245,8 @@ const areas = [
   body {
     font-family: var(--sans);
     background: var(--bg);
-    color: var(--ink);
+    color: var(--charcoal);
+    font-size: 1.0625rem;
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
   }
@@ -296,9 +308,9 @@ const areas = [
     z-index: -1;
     background:
       linear-gradient(to top,
-        rgba(14, 28, 43, 0.85) 0%,
-        rgba(14, 28, 43, 0.55) 45%,
-        rgba(14, 28, 43, 0.30) 100%);
+        rgba(31, 58, 77, 0.90) 0%,
+        rgba(31, 58, 77, 0.62) 45%,
+        rgba(31, 58, 77, 0.32) 100%);
   }
   .hero-content {
     position: relative;
@@ -306,7 +318,7 @@ const areas = [
     width: 100%;
     margin: 0 auto;
     padding: 2rem 1.5rem 4rem;
-    color: var(--paper);
+    color: var(--bg);
   }
   .eyebrow {
     font-size: 0.8rem;
@@ -326,7 +338,7 @@ const areas = [
   }
   h1 em {
     font-style: italic;
-    color: #f3d9b8;
+    color: var(--bg);
   }
   .lede {
     font-size: 1.1rem;
@@ -346,7 +358,7 @@ const areas = [
     align-items: center;
     justify-content: center;
     padding: 0.85rem 1.6rem;
-    border-radius: 999px;
+    border-radius: 6px;
     font-weight: 600;
     font-size: 0.97rem;
     text-decoration: none;
@@ -354,17 +366,17 @@ const areas = [
     border: 1px solid transparent;
   }
   .btn-primary {
-    background: var(--gulf);
-    color: var(--paper);
+    background: var(--navy);
+    color: var(--bg);
   }
   .btn-primary:hover {
     background: var(--gulf-deep);
     transform: translateY(-1px);
-    box-shadow: 0 6px 18px rgba(30, 81, 104, 0.4);
+    box-shadow: 0 6px 18px rgba(31, 58, 77, 0.4);
   }
   .btn-ghost-light {
-    color: var(--paper);
-    border-color: rgba(255, 255, 255, 0.55);
+    color: var(--bg);
+    border-color: rgba(243, 238, 228, 0.7);
     background: transparent;
   }
   .btn-ghost-light:hover {
@@ -406,7 +418,7 @@ const areas = [
     width: 100%;
     height: auto;
     border-radius: 14px;
-    box-shadow: 0 30px 80px -30px rgba(14, 28, 43, 0.4);
+    box-shadow: 0 30px 80px -30px rgba(31, 58, 77, 0.45);
     display: block;
   }
   .about-body p {
@@ -451,7 +463,7 @@ const areas = [
     transition: all 0.15s;
   }
   .area-grid li:hover {
-    border-color: var(--gulf);
+    border-color: var(--seaglass);
     transform: translateY(-2px);
     background: var(--paper);
   }
@@ -492,14 +504,15 @@ const areas = [
   .help-card {
     background: var(--paper);
     border: 1px solid var(--line);
-    border-radius: 14px;
+    border-top: 4px solid var(--seaglass);
+    border-radius: 8px;
     padding: 2rem 2rem 1.75rem;
     transition: all 0.2s;
   }
   .help-card:hover {
     border-color: var(--gulf);
     transform: translateY(-3px);
-    box-shadow: 0 18px 40px -20px rgba(14, 28, 43, 0.18);
+    box-shadow: 0 18px 40px -20px rgba(31, 58, 77, 0.2);
   }
   .help-card h3 {
     font-family: var(--serif);
@@ -554,7 +567,7 @@ const areas = [
   .contact-card:hover {
     border-color: var(--gulf);
     transform: translateY(-2px);
-    box-shadow: 0 18px 40px -20px rgba(14, 28, 43, 0.18);
+    box-shadow: 0 18px 40px -20px rgba(31, 58, 77, 0.2);
   }
   .contact-label {
     font-size: 0.78rem;
@@ -567,8 +580,8 @@ const areas = [
   .contact-value {
     font-family: var(--serif);
     font-size: 1.55rem;
-    color: var(--ink);
-    font-weight: 500;
+    color: var(--navy);
+    font-weight: 600;
   }
   @media (max-width: 700px) {
     .contact-grid { grid-template-columns: 1fr; }
@@ -612,6 +625,7 @@ const areas = [
 
   /* Quick facts */
   .facts { padding: 5rem 0; border-top: 1px solid var(--line); }
+  .facts-grid div { border-left: 4px solid var(--seaglass) !important; }
   .facts-grid {
     display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.9rem;
   }

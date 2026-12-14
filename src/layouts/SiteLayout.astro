@@ -1,4 +1,5 @@
 ---
+import "../styles/brand.css";
 import SiteNav from "../components/SiteNav.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import { agentSchema } from "../lib/schema";
@@ -61,7 +62,11 @@ const breadcrumbs = segments.length ? {
   {breadcrumbs && <script type="application/ld+json" set:html={JSON.stringify(breadcrumbs)} />}
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Zilla+Slab:ital,wght@0,500;0,600;1,600&display=swap" rel="stylesheet" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta name="theme-color" content="#1F3A4D" />
 </head>
 <body>
 
@@ -78,18 +83,24 @@ const breadcrumbs = segments.length ? {
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
-    --bg: #fdfcf9;
+    /* Rob Recio brand (Brand Direction, Dec 14 2026) */
+    --navy: #1F3A4D;        /* Gulf Navy: headlines, buttons, phone number */
+    --seaglass: #6E9C9F;    /* Sea Glass: shapes and section blocks, never small text */
+    --seaglass-tint: #E4ECEA;
+    --gold: #B8894F;        /* Marsh Gold: thin lines and icons, one accent per piece */
+    --charcoal: #2E3236;    /* Charcoal: body text */
+    --bg: #F3EEE4;          /* Sand */
     --paper: #ffffff;
-    --ink: #0e1c2b;
-    --ink-soft: #41546b;
-    --line: #e8e4dd;
-    --line-strong: #d8d2c8;
-    --sand: #f4efe6;
-    --gulf: #2a6f8c;
-    --gulf-deep: #1e5168;
-    --accent: #c87a3f;
-    --serif: 'Fraunces', Georgia, serif;
-    --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --ink: #1F3A4D;
+    --ink-soft: #3F454A;
+    --line: #E0D7C6;
+    --line-strong: #CBBFA9;
+    --sand: #EAE2D2;
+    --gulf: #1F3A4D;
+    --gulf-deep: #142836;
+    --accent: #B8894F;
+    --serif: 'Zilla Slab', Georgia, serif;
+    --sans: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     --max: 1180px;
     --max-prose: 720px;
   }
@@ -98,7 +109,8 @@ const breadcrumbs = segments.length ? {
   body {
     font-family: var(--sans);
     background: var(--bg);
-    color: var(--ink);
+    color: var(--charcoal);
+    font-size: 1.0625rem;
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
   }

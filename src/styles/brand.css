@@ -1,0 +1,39 @@
+/* Rob Recio brand touches shared by every page (Brand Direction, Dec 14 2026).
+   Colors and fonts live in the :root variables; this file only holds the few
+   rules that page styles would otherwise override. `html body` is there so
+   these win over Astro's scoped page styles. */
+
+::selection { background: #1F3A4D; color: #F3EEE4; }
+
+html body .btn { border-radius: 6px; font-weight: 600; letter-spacing: 0.01em; }
+html body .btn-primary { background: var(--navy); color: var(--bg); }
+html body .btn-primary:hover { background: var(--gulf-deep); color: var(--bg); box-shadow: 0 6px 18px rgba(31, 58, 77, 0.28); }
+html body .btn-ghost { color: var(--navy); border-color: var(--navy); }
+html body .btn-ghost:hover { background: var(--navy); color: var(--bg); border-color: var(--navy); }
+
+/* One thin Marsh Gold line under the eyebrow label that opens a page or section. */
+html body .eyebrow::after,
+html body .section-eyebrow::after {
+  content: "";
+  display: block;
+  width: 44px;
+  height: 2px;
+  margin-top: 0.6rem;
+  background: var(--gold);
+}
+
+/* Sea Glass section blocks: call-to-action boxes and callouts. */
+html body .cta-block {
+  background: var(--seaglass-tint);
+  border: 0;
+  border-top: 4px solid var(--seaglass);
+  border-radius: 8px;
+}
+html body .callout { border-left-color: var(--seaglass); }
+
+html body a:focus-visible,
+html body button:focus-visible,
+html body summary:focus-visible {
+  outline: 3px solid var(--seaglass);
+  outline-offset: 2px;
+}
