@@ -218,6 +218,8 @@ import { PHONE_HREF, PHONE_LABEL, SEARCH_URL, VALUE_URL, BROKER_NAME, BOOKING_UR
       border-color: var(--navy);
       color: var(--bg);
     }
-    :global(body) { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+    /* :not(#_) lifts specificity above the home page's scoped reset,
+       which otherwise zeroes this padding there. */
+    :global(body:not(#_)) { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
   }
 </style>
