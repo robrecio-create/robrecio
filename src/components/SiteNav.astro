@@ -1,7 +1,7 @@
 ---
 // Site-wide navigation: desktop links, a phone menu, and a sticky
 // call / search / home-value bar on phones and small tablets.
-import { PHONE_HREF, PHONE_LABEL, SEARCH_URL, VALUE_URL, BROKER_NAME } from "../lib/links";
+import { PHONE_HREF, PHONE_LABEL, SEARCH_URL, VALUE_URL, BROKER_NAME, BOOKING_URL } from "../lib/links";
 ---
 
 <nav class="topnav">
@@ -44,6 +44,7 @@ import { PHONE_HREF, PHONE_LABEL, SEARCH_URL, VALUE_URL, BROKER_NAME } from "../
 
 <div class="mobile-actions" role="navigation" aria-label="Quick actions">
   <a href={PHONE_HREF} class="ma-primary">Call or text</a>
+  <a href={BOOKING_URL} target="_blank" rel="noopener">Book a call</a>
   <a href={SEARCH_URL} target="_blank" rel="noopener">Search homes</a>
   <a href={VALUE_URL} target="_blank" rel="noopener">Home value</a>
 </div>
@@ -189,9 +190,9 @@ import { PHONE_HREF, PHONE_LABEL, SEARCH_URL, VALUE_URL, BROKER_NAME } from "../
       bottom: 0;
       z-index: 60;
       display: grid;
-      grid-template-columns: 1.2fr 1fr 1fr;
-      gap: 0.5rem;
-      padding: 0.6rem 0.75rem calc(0.6rem + env(safe-area-inset-bottom));
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.4rem;
+      padding: 0.6rem 0.6rem calc(0.6rem + env(safe-area-inset-bottom));
       background: rgba(243, 238, 228, 0.97);
       backdrop-filter: saturate(180%) blur(8px);
       border-top: 1px solid var(--line);
@@ -207,7 +208,7 @@ import { PHONE_HREF, PHONE_LABEL, SEARCH_URL, VALUE_URL, BROKER_NAME } from "../
       color: var(--ink);
       background: var(--paper);
       text-decoration: none;
-      font-size: 0.88rem;
+      font-size: 0.82rem;
       font-weight: 600;
       text-align: center;
       line-height: 1.2;

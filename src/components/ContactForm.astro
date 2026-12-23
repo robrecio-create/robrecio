@@ -171,11 +171,21 @@ const AGENT_LEGAL_NAME = "Robert Recio";
   /* display:none, not off-screen — see the comment on the honeypot markup above. */
   .lf-hp { display: none; }
 
+  /* The page's .btn sizing is scoped to index.astro and doesn't reach this
+     component, so the send button carries its own size here. */
   .lf-submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     width: 100%;
+    min-height: 50px;
+    padding: 0.95rem 1.6rem;
     border: none;
+    border-radius: 6px;
     cursor: pointer;
     font-family: var(--sans);
+    font-size: 1rem;
+    font-weight: 600;
   }
   .lf-submit[disabled] { opacity: 0.6; cursor: default; }
 
