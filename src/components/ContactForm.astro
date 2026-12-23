@@ -104,7 +104,7 @@ const AGENT_LEGAL_NAME = "Robert Recio";
     .lf-row { grid-template-columns: 1fr; }
     .lead-form { padding: 1.4rem 1.25rem 1.6rem; }
   }
-  .lf-field { margin-bottom: 1rem; }
+  .lf-field { margin-bottom: 1rem; min-width: 0; }
   .lf-field label {
     display: block;
     font-size: 0.86rem;
@@ -116,6 +116,7 @@ const AGENT_LEGAL_NAME = "Robert Recio";
   .lf-opt { color: var(--ink-soft); font-weight: 400; }
   .lf-field input,
   .lf-field textarea {
+    box-sizing: border-box;
     width: 100%;
     font-family: var(--sans);
     font-size: 0.97rem;
