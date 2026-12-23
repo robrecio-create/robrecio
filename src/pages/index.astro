@@ -7,7 +7,7 @@ import Reviews from '../components/Reviews.astro';
 import { agentSchema } from '../lib/schema';
 import { BROKER_NAME, BROKER_PHONE_LABEL, BROKER_PHONE_HREF } from '../lib/links';
 import { GOOGLE_REVIEW_COUNT, GOOGLE_RATING } from '../data/reviews';
-import { PHONE_HREF, PHONE_LABEL, SEARCH_URL, VALUE_URL } from '../lib/links';
+import { PHONE_HREF, PHONE_LABEL, SEARCH_URL, VALUE_URL, BOOKING_URL, BOOKING_LABEL } from '../lib/links';
 
 // Only The Seawall stays: it's Rob's local Coast guide and links back here.
 // Sudsy, MapPulse and the county directories were moved off the real estate site (Dec 2026).
@@ -94,6 +94,7 @@ const areas = [
       <p class="lede">21 years on the Coast by choice. Builder, business owner, neighbor — and your real estate agent for the next move.</p>
       <div class="hero-cta">
         <a href={PHONE_HREF} class="btn btn-primary">Call or text Rob · {PHONE_LABEL}</a>
+        <a href={BOOKING_URL} target="_blank" rel="noopener" class="btn btn-ghost-light">{BOOKING_LABEL}</a>
         <a href={SEARCH_URL} target="_blank" rel="noopener" class="btn btn-ghost-light">Search homes</a>
         <a href={VALUE_URL} target="_blank" rel="noopener" class="btn btn-ghost-light">What's my home worth?</a>
       </div>
@@ -194,6 +195,10 @@ const areas = [
         <a href="mailto:robrecio@gmail.com" class="contact-card">
           <p class="contact-label">Email</p>
           <p class="contact-value">robrecio@gmail.com</p>
+        </a>
+        <a href={BOOKING_URL} target="_blank" rel="noopener" class="contact-card contact-card-wide">
+          <p class="contact-label">Pick a time that works for you</p>
+          <p class="contact-value">{BOOKING_LABEL}</p>
         </a>
       </div>
 
@@ -554,6 +559,7 @@ const areas = [
     grid-template-columns: 1fr 1fr;
     gap: 1.25rem;
   }
+  .contact-card-wide { grid-column: 1 / -1; }
   .contact-or {
     text-align: center;
     font-size: 0.9rem;

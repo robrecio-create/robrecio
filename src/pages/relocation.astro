@@ -1,5 +1,6 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
+import { BOOKING_URL, BOOKING_LABEL } from '../lib/links';
 ---
 
 <SiteLayout
@@ -88,6 +89,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
       <p>No pressure, no drip campaign. Tell me where you're coming from and what you're hoping the Coast gives you, and I'll tell you honestly which towns to look at — and which to skip.</p>
       <div class="cta-buttons">
         <a href="tel:+12283251502" class="btn btn-primary">Call or text Rob — (228) 325-1502</a>
+        <a href={BOOKING_URL} target="_blank" rel="noopener" class="btn btn-ghost">{BOOKING_LABEL}</a>
         <a href="mailto:robrecio@gmail.com" class="btn btn-ghost">Email Rob</a>
       </div>
       <p class="cta-note">Rob Recio is a licensed Mississippi real estate salesperson (#S-62221) with Real Broker, LLC. This guide is general relocation information, not legal, tax, or insurance advice.</p>
